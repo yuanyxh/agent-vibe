@@ -37,6 +37,7 @@ fi
 
 HOOK="$ROOT/seeds/scaffolds/hooks/agent-maintenance"
 chmod +x "$HOOK" "$ROOT/tests/fixtures/golden/.claude/hooks/agent-maintenance.sh"
+touch "$ROOT/tests/fixtures/golden/.agent/agent-health.md"
 
 TMP=""
 BROKEN_HEALTH=""

@@ -2,6 +2,12 @@
 
 The seed repository is versioned by `SEEDS_VERSION` using semantic versioning. Generated projects record `seed_version` in `.agent/profile.yaml` and upgrade per `protocols/en/upgrade-seeds.md`.
 
+## 1.5.1 - 2026-11-20
+
+- Add `UIX-05`: form fields declare normal, disabled, and read-only states; editable fields provide a clear action; disabled and read-only fields cannot be cleared or modified.
+- Clarify `UIX-01` as data component states: normal, loading, empty, and error.
+- Sync the seed version badges in both READMEs with `SEEDS_VERSION`.
+
 ## 1.5.0 - 2026-11-07
 
 - Add `capability/agent-environment` and `steward`: periodic inspection of prompts, rules, skills, memory, hooks, MCP, subagents, commands, plugins, and environment; rot findings with evidence and reversible actions.

@@ -1,9 +1,9 @@
 ---
 id: seed/rule/concern-ui
 kind: rule
-version: 1
-updated: 2026-10-23
-review_by: 2027-01-23
+version: 2
+updated: 2026-11-20
+review_by: 2027-02-20
 status: active
 load: on-demand
 trigger: When implementing or modifying interfaces, interactions and accessibility
@@ -19,11 +19,11 @@ verify: Rules can be judged in interface walkthroughs
 
 # Interface Rules
 
-## UIX-01 Complete states
+## UIX-01 Complete data states
 
-**Rule**: Every data area has four states: loading, empty, error and success, and each states the available actions.
+**Rule**: Every data component has four states: normal, loading, empty and error, and each states the available actions.
 
-**Prohibited**: Implementing only the success state.
+**Prohibited**: Implementing only the normal state.
 
 **Verify**: The interface remains understandable when the network is disconnected and when empty data is returned.
 
@@ -50,3 +50,11 @@ verify: Rules can be judged in interface walkthroughs
 **Prohibited**: Completing critical operations only through dragging, hovering or color distinction.
 
 **Verify**: Keyboard and screen-reader walkthroughs pass.
+
+## UIX-05 Complete form states
+
+**Rule**: Every form field has normal, disabled and read-only states. Editable fields provide a clear action that returns them to the unfilled state. Disabled and read-only fields cannot be cleared or modified.
+
+**Prohibited**: Implementing only the normal state; allowing clear or edit while disabled or read-only.
+
+**Verify**: Walking through all three states shows disabled and read-only fields cannot be changed or cleared, and clear works when editable.

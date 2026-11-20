@@ -2,6 +2,12 @@
 
 种子仓库以 `SEEDS_VERSION` 为对外版本，使用语义版本。生成项目在 `.agent/profile.yaml` 记录 `seed_version`，升级按 `protocols/zh/upgrade-seeds.md` 执行。
 
+## 1.5.1 - 2026-11-20
+
+- 新增 `UIX-05`：表单字段声明正常、禁用与只读三种状态；可编辑字段提供清除操作；禁用与只读字段不可清除或修改。
+- 明确 `UIX-01` 为数据类组件的正常、加载、空与异常状态。
+- 两个 README 的版本徽章与 `SEEDS_VERSION` 同步。
+
 ## 1.5.0 - 2026-11-07
 
 - 新增 `capability/agent-environment` 与 `steward`：周期性检查提示词、规则、技能、记忆、钩子、MCP、子代理、命令、插件与环境；腐化发现带证据与可回滚动作。
