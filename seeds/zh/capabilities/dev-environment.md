@@ -45,4 +45,4 @@ verify:
 
 ## 边界
 
-本能力让开发环境可复现。可丢弃、不触达生产的集成与端到端环境属于 `capability/isolated-environment`。
+本能力让开发环境可复现。可丢弃、不触达生产的集成与端到端环境属于 `capability/isolated-environment`。开发期交互回路属于 `capability/interaction-loop`。

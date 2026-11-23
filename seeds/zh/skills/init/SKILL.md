@@ -30,7 +30,7 @@ verify: 画像完备、项目可构建、启动契约存在
 
 - 目标项目路径独立于种子仓库。
 - `.agent/profile.yaml` 所有必填字段有值，且 `seed_version` 等于当前 `SEEDS_VERSION`；领域、环境、记忆文件存在且非空。
-- `.agent/environment.md` 含可脚本化驱动方式：启动命令、打开目标界面的入口、截图或断言手段、日志路径。缺失即为基座不完备。
+- `.agent/environment.md` 含可脚本化驱动方式与反馈回路段：启动与热更新命令、驱动入口、观测与证据手段、日志路径、脚本路径，并记录一次实际回路运行结果或降级原因。缺失即为基座不完备。
 - `.agent/agent-health.md` 含基线、下次检查日期与维护模式；`.agent/.maintenance-state` 存在。
 - 隔离决策已记录：生成隔离时 `.agent/sandbox.md` 存在，否则原因写入 `.agent/status.md`。
 - 规则与技能已按适配器位置实例化，文件非空。
@@ -111,7 +111,7 @@ verify: 画像完备、项目可构建、启动契约存在
 
 1. 在目标路径创建目录；目标路径不得是种子仓库。
 2. `.agent/profile.yaml`（含 `seed_version`）、`status.md`、`backlog.md`、`upgrades.md`、`decisions.md`、`lessons.md`、`agent-health.md`、`.maintenance-state`、`memory/README.md` 与 `memory/INDEX.md`；`.agent/plans/_template.md` 为计划模板，任务计划按需从模板创建。探测 `stack.lockfile`，推导 `verify.outdated` 与 `verify.audit`；把首次扫描写入 `upgrades.md`，不可用时填 `none` 并记录原因。
-3. 执行 `protocols/zh/environment.md` 的环境探测，写入 `.agent/environment.md`；其中必须写明可脚本化驱动方式（启动命令、界面入口、截图或断言手段、日志路径），不可脚本化时说明替代验证方式。同时探测隔离原语；`capability/isolated-environment` 触发时把方案写入 `.agent/sandbox.md`，不创建环境，否则把原因写入 `status.md`。
+3. 执行 `protocols/zh/environment.md` 的环境探测，写入 `.agent/environment.md`；其中必须写明可脚本化驱动方式与 `## 反馈回路` 段（启动与热更新命令、驱动入口、观测与证据手段、日志路径、脚本路径），并实际运行一次回路，记录结果或降级原因。同时探测隔离原语；`capability/isolated-environment` 触发时把方案写入 `.agent/sandbox.md`，不创建环境，否则把原因写入 `status.md`。
 4. 项目骨架：优先使用 `packs/zh/` 中匹配的技术包；没有匹配包时按 `seeds/scaffolds/README.md` 的结构要求现场生成，并在报告中标注“未使用技术包”。
 5. 版本控制：探测默认分支并记录为 `delivery.trunk_branch`；按画像初始化仓库，生成忽略规则，覆盖构建产物、依赖、本地配置与验证数据；首次提交需用户授权。
 6. 工程化配置：生成格式化、静态检查、类型检查与本地钩子配置，命令与 `verify.*` 一致。从 `seeds/scaffolds/hooks/` 生成 `pre-commit` 与 `commit-msg`，替换占位符并设为可执行，用 `core.hooksPath` 安装；`repo_host=github` 时生成 `.github/PULL_REQUEST_TEMPLATE.md`。钩子至少覆盖 `verify.format` 与 `verify.lint`。`agent.maintenance_mode=hook` 时从 `seeds/scaffolds/hooks/agent-maintenance` 生成维护钩子并注册到适配器位置；平台不支持钩子时降级为 `advisory` 并在契约标记。

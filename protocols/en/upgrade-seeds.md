@@ -12,6 +12,7 @@ Generated projects are upgraded incrementally by seed version, not re-initialize
 - Read the entries between the two versions in `CHANGELOG.md`; when the project lacks `seed_version`, treat it as `0.0.0`, add the field first, then upgrade.
 - Read the project `.agent/profile.yaml`, `status.md`, `decisions.md`, and `.agent/rules/` to confirm which content has been modified by the project.
 - Output the upgrade checklist (added, modified, deprecated, conflicting) and wait for user confirmation; do not write without confirmation.
+- When upgrading from a version below 1.6.0, check whether `.agent/environment.md` has a feedback loop section; when missing, output the content to add and its location, but do not rewrite the user's file.
 
 ## Classification
 

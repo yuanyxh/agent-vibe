@@ -6,6 +6,16 @@
 - 启动命令：`true`
 - 验证命令：`true`
 
+## Feedback loop
+
+- Start: `true`
+- Reload: `true`
+- Drive: `true`
+- Observe: `true`
+- Evidence: system temporary directory
+- Logs: standard output
+- Script: none
+
 ## 存疑
 
 无。

@@ -12,6 +12,7 @@
 - 读取 `CHANGELOG.zh.md` 中两个版本之间的条目；项目缺少 `seed_version` 时按 `0.0.0` 处理，先补字段再升级。
 - 读取项目 `.agent/profile.yaml`、`status.md`、`decisions.md` 与 `.agent/rules/`，确认哪些内容已被项目修改。
 - 输出升级清单（新增、修改、废弃、冲突）并等待用户确认；未确认不得写入。
+- 从低于 1.6.0 的版本升级时，检查 `.agent/environment.md` 是否含反馈回路段；缺失则输出待补内容与位置，不改写用户文件。
 
 ## 分类
 

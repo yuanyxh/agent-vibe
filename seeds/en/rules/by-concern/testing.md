@@ -1,12 +1,12 @@
 ---
 id: seed/rule/concern-testing
 kind: rule
-version: 3
-updated: 2026-10-29
-review_by: 2027-01-29
+version: 4
+updated: 2026-11-23
+review_by: 2027-05-23
 status: active
 load: on-demand
-trigger: When writing tests, fixing defects or verifying before release
+trigger: When writing tests, developing an interaction, fixing defects or verifying before release
 load_via: skill
 skills: [build, review]
 summary: Testing and quality gates
@@ -94,3 +94,11 @@ verify: Each rule can be verified by a command or check
 **Prohibited**: Delegating verification wholesale with only "deploy and test it" or "you try it".
 
 **Verify**: Another person can execute the checklist directly without context and give a clear conclusion.
+
+## TST-10 Interaction loop during development
+
+**Rule**: Interaction work (visual, terminal, or protocol) must run through a repeatable loop before a slice counts as done: launch, drive, observe, and assert with evidence. Run the loop at least once per slice and label the result per TST-07.
+
+**Prohibited**: Judging an interaction from code reading or a passing build; leaving one-off probes in the repository; repeating manual steps without recording them.
+
+**Verify**: The delivery summary or plan links the evidence for each slice; replaying the drive script reproduces the same conclusion.

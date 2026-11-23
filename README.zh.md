@@ -2,7 +2,7 @@
 
 [![种子校验](https://github.com/yuanyxh/agent-vibe/actions/workflows/seed-check.yml/badge.svg?branch=main)](https://github.com/yuanyxh/agent-vibe/actions/workflows/seed-check.yml)
 [![许可证: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![种子版本](https://img.shields.io/badge/seeds-1.5.1-informational)](SEEDS_VERSION)
+[![种子版本](https://img.shields.io/badge/seeds-1.6.0-informational)](SEEDS_VERSION)
 
 [English](README.md) | 中文
 
@@ -90,6 +90,7 @@ agent-vibe/
 │   └── rules/                  # 仅带 paths 的路径规则
 └── .agent/
     ├── profile.yaml            # 项目画像，含 seed_version
+    ├── environment.md          # 工具链、可脚本化驱动与反馈回路
     ├── research.md             # 最佳实践研究简报
     ├── agent-health.md         # agent 环境体检报告
     ├── sandbox.md              # 隔离方案与证据

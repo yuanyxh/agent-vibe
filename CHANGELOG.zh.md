@@ -2,6 +2,15 @@
 
 种子仓库以 `SEEDS_VERSION` 为对外版本，使用语义版本。生成项目在 `.agent/profile.yaml` 记录 `seed_version`，升级按 `protocols/zh/upgrade-seeds.md` 执行。
 
+## 1.6.0 - 2026-11-23
+
+- 新增 `capability/interaction-loop`：每个交互面都具备开发期回路，从启动、驱动、观测到断言，并按切片留证据。
+- 新增 `interaction-observability` 知识包，覆盖视觉、终端与协议交互的证据方法。
+- 新增 `TST-10` 并接入 `build`、`hunt`、`review` 与 `init`；环境记录必须含反馈回路段并实际运行一次。
+- 环境协议增加回路可执行校验；`upgrade` 对低于 1.6.0 的项目提示缺失回路段，不改写用户文件。
+- 实例化校验与夹具增加反馈回路段；`seed_version` 为 1.6.0 及以上缺失即失败。
+- 两个 README 的版本徽章与 `SEEDS_VERSION` 同步。
+
 ## 1.5.1 - 2026-11-20
 
 - 新增 `UIX-05`：表单字段声明正常、禁用与只读三种状态；可编辑字段提供清除操作；禁用与只读字段不可清除或修改。

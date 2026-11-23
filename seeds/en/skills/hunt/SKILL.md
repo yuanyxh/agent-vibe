@@ -23,7 +23,7 @@ Before executing, read `.agent/rules/testing.md` and the path rules of the invol
 
 ## Steps
 
-0. **Confirm an executable entry point**: confirm the target can be started with one command, the reproduction path is reachable, and logs and screenshots can be obtained. When missing, add the entry point or declare that verification is impossible; do not change code without an entry point.
+0. **Confirm an executable entry point**: confirm the target can be started with one command, the reproduction path is reachable, and logs and screenshots can be obtained. For an interaction defect, also confirm the drive and observation means in `.agent/environment.md` and run the loop per TST-10. When missing, add the entry point or declare that verification is impossible; do not change code without an entry point.
 1. **Reproduce**: record the input, environment, command, and complete error output. When reproduction is impossible, add observability first; do not guess.
 2. **Narrow**: use bisection, minimal cases, logs, and flags to eliminate possibilities until a single suspect remains.
 3. **Root cause**: explain the trigger condition, code path, and why it was not exposed before.

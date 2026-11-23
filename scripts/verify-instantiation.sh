@@ -126,6 +126,28 @@ def check_states(profile):
         warn(".agent/.maintenance-state", "missing; maintenance throttling cannot be verified")
 
 
+def check_interaction_loop(profile):
+    if not profile:
+        return
+    version = ""
+    match = re.search(r"(?m)^seed_version:\s*(\S+)\s*$", profile)
+    if match:
+        version = match.group(1)
+    older = False
+    if re.fullmatch(r"\d+\.\d+\.\d+", version):
+        older = tuple(int(part) for part in version.split(".")) < (1, 6, 0)
+    path = os.path.join(ROOT, ".agent/environment.md")
+    if not nonempty(path):
+        return
+    text = read(path)
+    if "## Feedback loop" in text or "## 反馈回路" in text:
+        return
+    if older:
+        warn(".agent/environment.md", "missing feedback loop section; upgrade to 1.6.0 adds it")
+    else:
+        fail(".agent/environment.md", "missing feedback loop section")
+
+
 def check_profile_domain(profile):
     if not profile:
         return
@@ -336,6 +358,7 @@ if not os.path.isdir(ROOT):
 check_contract()
 profile = check_profile()
 check_states(profile)
+check_interaction_loop(profile)
 check_profile_domain(profile)
 check_rules()
 check_skills()

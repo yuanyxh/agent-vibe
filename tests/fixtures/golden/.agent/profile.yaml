@@ -1,8 +1,10 @@
-seed_version: 1.5.1
+seed_version: 1.6.0
 project:
   name: golden
   type: web
   domain: web-app
+ui:
+  has_ui: true
 stack:
   language: typescript
   framework: none

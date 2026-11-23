@@ -2,7 +2,7 @@
 
 [![Seed checks](https://github.com/yuanyxh/agent-vibe/actions/workflows/seed-check.yml/badge.svg?branch=main)](https://github.com/yuanyxh/agent-vibe/actions/workflows/seed-check.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Seed version](https://img.shields.io/badge/seeds-1.5.1-informational)](SEEDS_VERSION)
+[![Seed version](https://img.shields.io/badge/seeds-1.6.0-informational)](SEEDS_VERSION)
 
 English | [中文](README.zh.md)
 
@@ -90,6 +90,7 @@ The example below uses Claude Code. Other platforms are described under `adapter
 │   └── rules/                          # path-scoped rules only
 └── .agent/
     ├── profile.yaml                    # project profile, including seed_version
+    ├── environment.md                  # toolchain, scriptable drive, and feedback loop
     ├── research.md                     # best-practice research brief
     ├── agent-health.md                 # agent environment health report
     ├── sandbox.md                      # isolation plan and evidence

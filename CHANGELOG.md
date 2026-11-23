@@ -2,6 +2,15 @@
 
 The seed repository is versioned by `SEEDS_VERSION` using semantic versioning. Generated projects record `seed_version` in `.agent/profile.yaml` and upgrade per `protocols/en/upgrade-seeds.md`.
 
+## 1.6.0 - 2026-11-23
+
+- Add `capability/interaction-loop`: every interaction surface gets a development-time loop from launch through drive, observation, and assertion, with evidence per slice.
+- Add the `interaction-observability` knowledge pack for visual, terminal, and protocol evidence.
+- Add `TST-10` and wire it into `build`, `hunt`, `review`, and `init`; the environment record now requires a feedback loop section and one real run.
+- Extend the environment protocol with loop executability, and make `upgrade` report a missing loop section for projects below 1.6.0 without rewriting files.
+- Extend instantiation checks and fixtures with the feedback loop section; a missing section fails for `seed_version` 1.6.0 and later.
+- Sync the seed version badges in both READMEs with `SEEDS_VERSION`.
+
 ## 1.5.1 - 2026-11-20
 
 - Add `UIX-05`: form fields declare normal, disabled, and read-only states; editable fields provide a clear action; disabled and read-only fields cannot be cleared or modified.

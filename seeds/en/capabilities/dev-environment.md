@@ -45,4 +45,4 @@ On a machine that has never been configured, installation, startup, and tests ca
 
 ## Boundary
 
-This capability makes the developer environment reproducible. Disposable, production-safe integration and end-to-end environments belong to `capability/isolated-environment`.
+This capability makes the developer environment reproducible. Disposable, production-safe integration and end-to-end environments belong to `capability/isolated-environment`. The development-time interaction loop belongs to `capability/interaction-loop`.

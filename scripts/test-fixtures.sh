@@ -41,8 +41,9 @@ touch "$ROOT/tests/fixtures/golden/.agent/agent-health.md"
 
 TMP=""
 BROKEN_HEALTH=""
+BROKEN_LOOP=""
 cleanup() {
-  for dir in "$TMP" "$BROKEN_HEALTH"; do
+  for dir in "$TMP" "$BROKEN_HEALTH" "$BROKEN_LOOP"; do
     if [ -n "$dir" ] && [ -d "$dir" ]; then
       mv "$dir" "${dir}.used" 2>/dev/null || true
     fi
@@ -94,6 +95,25 @@ if output="$("$VERIFY" "$BROKEN_HEALTH" 2>&1)"; then
 fi
 if ! grep -q "agent-health.md" <<<"$output"; then
   echo "FAIL missing agent-health.md did not trigger the health check"
+  exit 1
+fi
+
+BROKEN_LOOP="$(mktemp -d)"
+cp -R "$ROOT/tests/fixtures/golden/." "$BROKEN_LOOP/"
+python3 -I - "$BROKEN_LOOP/.agent/environment.md" <<'PY'
+import sys
+path = sys.argv[1]
+with open(path, encoding="utf-8") as handle:
+    text = handle.read()
+with open(path, "w", encoding="utf-8") as handle:
+    handle.write(text.replace("## Feedback loop", "## Removed loop"))
+PY
+if output="$("$VERIFY" "$BROKEN_LOOP" 2>&1)"; then
+  echo "FAIL missing feedback loop section was accepted"
+  exit 1
+fi
+if ! grep -q "missing feedback loop section" <<<"$output"; then
+  echo "FAIL missing feedback loop section did not trigger the loop check"
   exit 1
 fi
 

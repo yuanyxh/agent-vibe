@@ -24,7 +24,7 @@ Before executing, read `.agent/rules/collaboration.md`, `design.md`, `testing.md
 ## Steps
 
 1. **Determine scope**: read the workspace status, commit history, and diff; distinguish committed changes, uncommitted changes, and the user's pre-existing changes.
-2. **Check by priority**: correctness, security and privacy, data consistency, error handling, reuse and abstraction (duplicate implementations, premature abstraction, circular dependencies), test coverage, branch base and workspace hygiene, commit conventions and atomicity, formatting and lint results, rule violations.
+2. **Check by priority**: correctness, security and privacy, data consistency, error handling, reuse and abstraction (duplicate implementations, premature abstraction, circular dependencies), test coverage, interaction evidence for changed surfaces per TST-10, branch base and workspace hygiene, commit conventions and atomicity, formatting and lint results, rule violations.
 3. **Verify assumptions**: report only what can be confirmed from code, tests, or commands; mark uncertain items as to be verified.
 4. **Output findings**: keep only items that clear the reporting floor; order by severity; each includes file and line number, problem, trigger condition, and recommended action.
 5. **Conclusion**: clearly state mergeable, needs changes, or blocked.
@@ -71,6 +71,7 @@ Do not report a problem when any of the following already blocks it:
 - Commit messages follow the convention, or non-compliant items are listed.
 - The conclusion is consistent with the findings.
 - Responsibility overlap between new code and existing implementations has been checked, with evidence for the conclusion.
+- Interaction changes carry TST-10 evidence at the labeled level, or the pending verification is listed.
 - No unauthorized modifications, commits, or releases were performed.
 
 ## Prohibited

@@ -57,6 +57,7 @@ Rules and capabilities are constraints. Skills are actions. Knowledge is referen
 | Capability | You might say | The agent will | You will see |
 | --- | --- | --- | --- |
 | Development environment | "I use VS Code or IDEA" | Check the current practice for that environment before generating configuration | Editor configuration or an equivalent description |
+| Interaction feedback loop | "I need to see it working" or "interaction is ignored" | Build or repair a launch-drive-observe loop, run it per slice, and keep evidence | `.agent/environment.md` feedback loop section, drive script, evidence |
 | Target environment | "Support Chrome 120+ or Safari 17" | Verify compatibility practices and build targets | Compatibility declaration and checks |
 | Agent environment | "Check the agent environment" or "the agent keeps ignoring rules" | Inspect prompts, rules, skills, memory, hooks, MCP, subagents, and the environment; detect rot and propose consolidation | `.agent/agent-health.md` |
 | Isolated verification environment | "Tests must not touch production" | Choose container, process, or virtual machine; create a disposable E2E environment and verify teardown | `.agent/sandbox.md`, configuration, and scripts |

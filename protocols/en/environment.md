@@ -14,7 +14,7 @@
 3. **Assess**: record as available, partially available, or missing, with versions and command output summaries.
 4. **Choose alternatives**: prefer existing tools; next use built-in language capabilities; suggest installation only as a last resort.
 5. **Record**: write to `.agent/environment.md`, including time, platform, tools, status, alternatives, and impact.
-6. **Verify**: confirm the quality gates declared by the project are executable in the current environment, or clearly state which cannot be executed and why.
+6. **Verify**: confirm the quality gates and the interaction feedback loop declared by the project are executable in the current environment; run the loop at least once, or clearly state which cannot be executed and why.
 
 ## Degradation Rules
 
@@ -41,3 +41,4 @@ Re-probe when the environment changes, a command fails, or a new session begins;
 - Substituting guesses for probing.
 - Writing the conclusion from one environment as fact for all environments.
 - Installing tools or changing system configuration without authorization.
+- Registering a feedback loop command without running it once.
