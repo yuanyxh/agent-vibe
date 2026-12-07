@@ -2,6 +2,12 @@
 
 种子仓库以 `SEEDS_VERSION` 为对外版本，使用语义版本。生成项目在 `.agent/profile.yaml` 记录 `seed_version`，升级按 `protocols/zh/upgrade-seeds.md` 执行。
 
+## 1.6.1 - 2026-11-25
+
+- 新增 `UIX-06`：中文文案与英文、英文标点、数字之间保留一个半角空格，全角中文标点两侧不加空格。
+- 扩充 `DOC-13`，补充英文标点空格要求与直接相连的反例。
+- 两个 README 的版本徽章与 `SEEDS_VERSION` 同步。
+
 ## 1.6.0 - 2026-11-23
 
 - 新增 `capability/interaction-loop`：每个交互面都具备开发期回路，从启动、驱动、观测到断言，并按切片留证据。

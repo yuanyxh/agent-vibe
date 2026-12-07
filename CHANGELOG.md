@@ -2,6 +2,13 @@
 
 The seed repository is versioned by `SEEDS_VERSION` using semantic versioning. Generated projects record `seed_version` in `.agent/profile.yaml` and upgrade per `protocols/en/upgrade-seeds.md`.
 
+## 1.6.1 - 2026-11-25
+
+- Add `UIX-06`: Chinese copy keeps one half-width space between Chinese and English, English punctuation, or numbers, and full-width Chinese punctuation is never padded.
+- Extend `DOC-13` with English punctuation spacing and direct-adjacency examples.
+- Add `SEC-05` (external tools declare their allowed operations instead of defaulting to full access) and `SEC-06` (scan build outputs and config for machine credentials, then restore).
+- Sync the seed version badges in both READMEs with `SEEDS_VERSION`.
+
 ## 1.6.0 - 2026-11-23
 
 - Add `capability/interaction-loop`: every interaction surface gets a development-time loop from launch through drive, observation, and assertion, with evidence per slice.

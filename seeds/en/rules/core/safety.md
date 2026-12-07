@@ -2,7 +2,7 @@
 id: seed/rule/core-safety
 kind: rule
 version: 1
-updated: 2026-10-23
+updated: 2026-12-07
 review_by: 2027-01-23
 status: active
 load: always
@@ -47,3 +47,19 @@ verify: Each rule can be triggered by a pre-operation check
 **Prohibited**: Granting administrator or full-database privileges for convenience.
 
 **Verify**: The privilege list corresponds item by item to the task requirements.
+
+## SEC-05 Explicit authorization for external tools
+
+**Rule**: When calling CLIs, agents or third-party APIs, declare the allowed operations and their scope explicitly.
+
+**Prohibited**: Defaulting to full access, or handing credentials and whole-disk access to an external tool.
+
+**Verify**: The invocation carries an allowed-operation list that excludes anything outside the task.
+
+## SEC-06 Restore credentials written by builds
+
+**Rule**: After a build or package step writes local absolute paths, signing secrets or tokens, scan the outputs and the worktree and restore them.
+
+**Prohibited**: Committing or distributing artifacts that embed machine-local secrets.
+
+**Verify**: A post-build scan of outputs and configs finds no hits, or every hit was restored with `git checkout` or removed.

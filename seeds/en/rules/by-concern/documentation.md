@@ -1,9 +1,9 @@
 ---
 id: seed/rule/concern-documentation
 kind: rule
-version: 1
-updated: 2026-10-24
-review_by: 2027-01-24
+version: 2
+updated: 2026-11-25
+review_by: 2027-02-25
 status: active
 load: on-demand
 trigger: When writing or modifying documentation, README, interface descriptions, operation guides, change records and Markdown files
@@ -117,11 +117,11 @@ verify: Each rule can be judged by documentation checks or manual review
 
 ## DOC-13 Chinese typesetting
 
-**Rule**: Put a space between Chinese and English or numbers; use full-width punctuation in Chinese body text; keep code, commands, paths and file names as-is; provide Chinese-English pairs for proper nouns on first occurrence.
+**Rule**: Put one half-width space between Chinese and English, English punctuation or numbers, so mixed runs never touch; use full-width punctuation in Chinese body text and do not pad it against adjacent English or numbers; keep code, commands, paths and file names as-is; provide Chinese-English pairs for proper nouns on first occurrence.
 
-**Prohibited**: Joining Chinese and English directly, using half-width punctuation in Chinese body text, or translating code identifiers.
+**Prohibited**: Joining Chinese and English, English punctuation or numbers directly, such as `单SKU`, `注意:内容`, `共3项`; using half-width punctuation in Chinese body text; translating code identifiers.
 
-**Verify**: Sampled paragraphs are typeset consistently; code block content is neither translated nor rewritten.
+**Verify**: Sampled paragraphs are typeset consistently; `使用 Swift 6 编译` and `共 3 项` read correctly; code block content is neither translated nor rewritten.
 
 ## DOC-14 Checks in the pipeline
 
