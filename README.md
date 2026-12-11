@@ -2,7 +2,7 @@
 
 [![Seed checks](https://github.com/yuanyxh/agent-vibe/actions/workflows/seed-check.yml/badge.svg?branch=main)](https://github.com/yuanyxh/agent-vibe/actions/workflows/seed-check.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Seed version](https://img.shields.io/badge/seeds-1.6.1-informational)](SEEDS_VERSION)
+[![Seed version](https://img.shields.io/badge/seeds-1.7.0-informational)](SEEDS_VERSION)
 
 English | [中文](README.zh.md)
 

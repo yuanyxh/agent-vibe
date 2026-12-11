@@ -2,6 +2,13 @@
 
 种子仓库以 `SEEDS_VERSION` 为对外版本，使用语义版本。生成项目在 `.agent/profile.yaml` 记录 `seed_version`，升级按 `protocols/zh/upgrade-seeds.md` 执行。
 
+## 1.7.0 - 2026-12-11
+
+- 新增 `DOC-15`：人类文档与 Agent 文档各自只声明一类受众；人类文档说明用途与原因，Agent 文档承载加载索引、约束与工作循环。
+- 新增 `DOC-16`：命令、路径、接口与配置只在一处权威文档完整出现；另一受众的文档引用而不复制。
+- 扩展 `capability/documentation`：加入 Agent 读者、Agent 契约产物与单一权威源验证。
+- 两个 README 的版本徽章与 `SEEDS_VERSION` 同步。
+
 ## 1.6.1 - 2026-11-25
 
 - 新增 `UIX-06`：中文文案与英文、英文标点、数字之间保留一个半角空格，全角中文标点两侧不加空格。

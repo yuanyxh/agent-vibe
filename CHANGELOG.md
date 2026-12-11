@@ -2,6 +2,13 @@
 
 The seed repository is versioned by `SEEDS_VERSION` using semantic versioning. Generated projects record `seed_version` in `.agent/profile.yaml` and upgrade per `protocols/en/upgrade-seeds.md`.
 
+## 1.7.0 - 2026-12-11
+
+- Add `DOC-15`: human documents and agent documents declare one audience each; human documents explain usage and reasons, agent documents carry the loading index, constraints, and work loop.
+- Add `DOC-16`: commands, paths, interfaces, and configuration have one authoritative document; the other audience references it instead of copying.
+- Extend `capability/documentation` with agent readers, agent-facing contract output, and single-source verification.
+- Sync the seed version badges in both READMEs with `SEEDS_VERSION`.
+
 ## 1.6.1 - 2026-11-25
 
 - Add `UIX-06`: Chinese copy keeps one half-width space between Chinese and English, English punctuation, or numbers, and full-width Chinese punctuation is never padded.

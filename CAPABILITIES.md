@@ -63,7 +63,7 @@ Rules and capabilities are constraints. Skills are actions. Knowledge is referen
 | Isolated verification environment | "Tests must not touch production" | Choose container, process, or virtual machine; create a disposable E2E environment and verify teardown | `.agent/sandbox.md`, configuration, and scripts |
 | Governance | "We are open-sourcing this" or "several people will collaborate" | Generate a license, contribution guide, and security policy | Community health files |
 | Supply chain | "This is a production project" or "we need vulnerability scanning" | Locking, update policy, audit, and SBOM | Configuration and reports |
-| Documentation | "We need a handoff" or "newcomers cannot follow this" | Usage, architecture, decisions, and troubleshooting | Documentation people can act on |
+| Documentation | "We need a handoff" or "newcomers cannot follow this" | Separate human and agent documents, with one authoritative source for shared facts | Documentation people and agents can act on |
 | Rule evolution | "This rule is outdated" | Review, bump the version, and supersede or deprecate | Version and replacement relationships |
 
 ## 5. How capabilities are loaded
