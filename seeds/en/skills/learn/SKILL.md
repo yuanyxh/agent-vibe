@@ -17,7 +17,7 @@ verify: Every lesson has a factual source and scope of applicability
 
 Prevent the same kind of problem from recurring while avoiding elevating incidental experience into a general rule.
 
-Before executing, read `.agent/rules/documentation.md`; skip and state if the file does not exist.
+Before executing, read `.agent/rules/documentation.md` and `.agent/rules/documentation-audience.md`; skip and state if the file does not exist.
 
 ## Code health scan
 

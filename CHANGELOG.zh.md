@@ -2,6 +2,11 @@
 
 种子仓库以 `SEEDS_VERSION` 为对外版本，使用语义版本。生成项目在 `.agent/profile.yaml` 记录 `seed_version`，升级按 `protocols/zh/upgrade-seeds.md` 执行。
 
+## 1.7.1 - 2026-12-16
+
+- 将 `DOC-15`、`DOC-16` 拆入新规则 `documentation-audience`，使每条规则正文保持 120 行预算内；`learn` 同时读取两个文档规则。
+- 1.7.0 合并后的 `documentation` 规则正文在新增两条后超出 120 行预算。
+
 ## 1.7.0 - 2026-12-11
 
 - 新增 `DOC-15`：人类文档与 Agent 文档各自只声明一类受众；人类文档说明用途与原因，Agent 文档承载加载索引、约束与工作循环。

@@ -2,6 +2,11 @@
 
 The seed repository is versioned by `SEEDS_VERSION` using semantic versioning. Generated projects record `seed_version` in `.agent/profile.yaml` and upgrade per `protocols/en/upgrade-seeds.md`.
 
+## 1.7.1 - 2026-12-16
+
+- Split `DOC-15` and `DOC-16` into the new rule `documentation-audience` so every rule body stays within the 120-line budget; `learn` reads both documentation rules.
+- The combined `documentation` rule body in 1.7.0 exceeded the 120-line budget after adding two rules.
+
 ## 1.7.0 - 2026-12-11
 
 - Add `DOC-15`: human documents and agent documents declare one audience each; human documents explain usage and reasons, agent documents carry the loading index, constraints, and work loop.

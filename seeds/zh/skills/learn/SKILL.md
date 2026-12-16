@@ -17,7 +17,7 @@ verify: 每条教训有事实来源与适用范围
 
 让同类问题不重复发生，同时避免把偶发经验上升为通用规则。
 
-执行前读取 `.agent/rules/documentation.md`；文件不存在时跳过并说明。
+执行前读取 `.agent/rules/documentation.md` 与 `.agent/rules/documentation-audience.md`；文件不存在时跳过并说明。
 
 ## 代码健康扫描
 
