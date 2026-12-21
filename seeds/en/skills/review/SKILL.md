@@ -19,7 +19,7 @@ Find real defects before merge or release instead of restating the diff.
 
 ## Reading rules
 
-Before executing, read `.agent/rules/collaboration.md`, `design.md`, `testing.md`, and the path rules for the changed scope; skip and state if a file does not exist.
+Before executing, read `.agent/rules/collaboration.md`, `design.md`, `testing.md`, `generalization.md`, `protocolization.md`, and the path rules for the changed scope; skip and state if a file does not exist.
 
 ## Steps
 

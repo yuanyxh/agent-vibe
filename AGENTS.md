@@ -12,7 +12,7 @@ This repository is a seed repository. It is not run directly as a business proje
 - `seeds/en/skills/`: situation actions such as `init`, `build`, `hunt`, `review`, `learn`, `steward`, and `sandbox`; steps, outputs, and prohibitions only, no platform-specific paths.
 - `seeds/en/domains/`: the domain definition schema (`_schema.md`) and high-frequency reference definitions. Domains are an open set; when no reference matches, generate one from context. `examples/en/domains/` is a writing reference only.
 - `seeds/en/knowledge/`: general architecture knowledge packs and an index. Only problems, patterns, tradeoffs, verification, and counterexamples. No concrete project implementation. Load by topic.
-- `protocols/en/`: growth, distillation, verification, evolution, upgrade, loading, research, environment discovery, memory, planning, and maintenance protocols. Changes to a protocol must be mirrored in `adapters/`.
+- `protocols/en/`: growth, distillation, verification, evolution, upgrade, loading, research, environment discovery, memory, planning, maintenance, and protocol template documents. Changes to a protocol must be mirrored in `adapters/`.
 - `adapters/en/`: platform landing-point mappings for Claude Code, Cursor, Codex, and generic platforms. Only locations and format conversion, never business content.
 - `SEEDS_VERSION`, `CHANGELOG.md`: the public version of the seed repository and its change record; the basis for `seed_version` and upgrades in generated projects.
 - `tests/`: golden fixtures for instantiation checks. `.github/`: seed checks for pushes and pull requests.

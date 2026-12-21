@@ -26,7 +26,7 @@ Turn one clear requirement into a runnable, revertible small increment while kee
 
 ## Reading rules
 
-Before executing, read `.agent/rules/engineering.md`, `design.md`, `vcs.md`, and `testing.md`; skip and state if a file does not exist.
+Before executing, read `.agent/rules/engineering.md`, `design.md`, `vcs.md`, `testing.md`, `generalization.md`, and `protocolization.md`; skip and state if a file does not exist.
 
 ## Steps
 

@@ -19,7 +19,7 @@ verify: 每条上报的发现跨过上报下界，并附位置与证据
 
 ## 规则读取
 
-执行前读取 `.agent/rules/collaboration.md`、`design.md`、`testing.md`，以及变更范围对应的路径规则；文件不存在时跳过并说明。
+执行前读取 `.agent/rules/collaboration.md`、`design.md`、`testing.md`、`generalization.md`、`protocolization.md`，以及变更范围对应的路径规则；文件不存在时跳过并说明。
 
 ## 步骤
 

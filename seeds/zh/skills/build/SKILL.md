@@ -26,7 +26,7 @@ verify: 每次增量可运行且状态文件已更新
 
 ## 规则读取
 
-执行前读取 `.agent/rules/engineering.md`、`design.md`、`vcs.md`、`testing.md`；文件不存在时跳过并说明。
+执行前读取 `.agent/rules/engineering.md`、`design.md`、`vcs.md`、`testing.md`、`generalization.md`、`protocolization.md`；文件不存在时跳过并说明。
 
 ## 步骤
 

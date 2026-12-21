@@ -2,6 +2,19 @@
 
 种子仓库以 `SEEDS_VERSION` 为对外版本，使用语义版本。生成项目在 `.agent/profile.yaml` 记录 `seed_version`，升级按 `protocols/zh/upgrade-seeds.md` 执行。
 
+## 1.7.3 - 2026-12-21
+
+- 新增 `protocolization` 规则（`PRO-01` 至 `PRO-06`）：按共享状态、多机制或可重复验证的真实需求协议化；要求单一权威源、显式状态、声明式降级、协议生命周期元数据与开放扩展。
+- 新增 `protocols/en/protocol.md` 及中文镜像，作为协议模板，规定元数据与必备章节。
+- 将 `protocolization` 接入 `build` 与 `review` 的规则读取。
+- 两个 README 的版本徽章与 `SEEDS_VERSION` 同步。
+
+## 1.7.2 - 2026-12-21
+
+- 新增 `generalization` 规则（`GEN-01` 至 `GEN-09`）：禁止过拟合，要求样本不固化、具体值外置、开放建模、阈值有据与可续截断、环境中立、测试不拟合、提示词只写原则、文档只写通用约束、例外可见且可检查。
+- 将 `generalization` 接入 `build` 与 `review` 的规则读取。
+- 两个 README 的版本徽章与 `SEEDS_VERSION` 同步。
+
 ## 1.7.1 - 2026-12-16
 
 - 将 `DOC-15`、`DOC-16` 拆入新规则 `documentation-audience`，使每条规则正文保持 120 行预算内；`learn` 同时读取两个文档规则。

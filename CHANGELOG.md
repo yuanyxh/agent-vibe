@@ -2,6 +2,19 @@
 
 The seed repository is versioned by `SEEDS_VERSION` using semantic versioning. Generated projects record `seed_version` in `.agent/profile.yaml` and upgrade per `protocols/en/upgrade-seeds.md`.
 
+## 1.7.3 - 2026-12-21
+
+- Add the `protocolization` rule (`PRO-01` to `PRO-06`): protocolize on real shared-state, multi-mechanism, or repeatable-verification needs; require one authoritative source, explicit states, declared degradation, protocol lifecycle metadata, and open extension.
+- Add `protocols/en/protocol.md` and its Chinese mirror as the protocol template with metadata and required sections.
+- Wire `protocolization` into `build` and `review` rule loading.
+- Sync the seed version badges in both READMEs with `SEEDS_VERSION`.
+
+## 1.7.2 - 2026-12-21
+
+- Add the `generalization` rule (`GEN-01` to `GEN-09`): prohibit overfitting and require sample-free abstraction, externalized concrete values, open modeling, grounded thresholds with resumable truncation, environment neutrality, non-fitted tests, principle-only prompts, generic documentation, and visible exceptions.
+- Wire `generalization` into `build` and `review` rule loading.
+- Sync the seed version badges in both READMEs with `SEEDS_VERSION`.
+
 ## 1.7.1 - 2026-12-16
 
 - Split `DOC-15` and `DOC-16` into the new rule `documentation-audience` so every rule body stays within the 120-line budget; `learn` reads both documentation rules.
