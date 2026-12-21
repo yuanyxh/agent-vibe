@@ -5,15 +5,20 @@ applies_when: { agent.platform: cursor }
 
 # Cursor 适配
 
+## 共享权威
+
+`.agent/` 保存权威规则、技能与状态；本适配器只写指向权威文件的薄平台入口。`agent.platforms` 包含多个平台或包含 `generic` 时，`AGENTS.zh.md` 为共享契约基线，平台特有契约入口指向它。
+
 ## 落点
 
 | 逻辑产物 | 目标位置 |
 | --- | --- |
-| `rule/always` | `.cursor/rules/core.mdc`，`alwaysApply: true`，≤ 60 行 |
-| `rule/path` | `.cursor/rules/<name>.mdc`，`alwaysApply: false` + `globs` |
+| `rule/always` | `.cursor/rules/core.mdc`，`alwaysApply: true`，≤ 60 行；存在共享基线时为指向 `AGENTS.zh.md` 的薄指针 |
+| `rule/path` | 权威正文 `.agent/rules/<name>.md`；薄入口 `.cursor/rules/<name>.mdc`，`alwaysApply: false` + `globs` 并指向权威正文 |
 | `rule/skill` | `.agent/rules/<name>.md`，由对应 command 正文指向 |
 | `rule/read` | `.agent/rules/<name>.md`，契约索引标记 `degraded` |
-| `skill/<name>` | `.cursor/commands/<name>.md` |
+| `skill/<name>`（权威） | `.agent/skills/<name>/SKILL.md` |
+| `skill/<name>`（入口） | `.cursor/commands/<name>.md`，指向权威技能 |
 | `contract` | `AGENTS.zh.md` |
 | `state/<name>` | `.agent/<name>.md`（`state/profile` 为 `.agent/profile.yaml`，`state/memory` 为 `.agent/memory/README.md`） |
 | `state/plans` | `.agent/plans/<task-slug>.md` |
@@ -31,11 +36,11 @@ alwaysApply: <true 仅用于 core>
 
 按种子头部映射：`load_via=path` → `alwaysApply: false` + `globs`；`load_via=skill` 或 `read` → 不生成 `.mdc`，由 command 或契约索引读取。只有核心使用 `alwaysApply: true`，且合并为单个文件。
 
-`description` 写触发条件，`globs` 写文件范围；两者必须至少有一个，否则视为常驻，禁止用于非核心。种子元数据本身不写入目标文件。`status` 非 active 或 `review_by` 过期的规则不生成。`AGENTS.zh.md` 中的核心内联块用 `<!-- core:start -->` 与 `<!-- core:end -->` 包裹，块内 ≤ 60 行。
+`description` 写触发条件，`globs` 写文件范围；两者必须至少有一个，否则视为常驻，禁止用于非核心。路径入口只含范围头部与指向 `.agent/rules/<name>.md` 的指针；权威规则正文只放在 `.agent/rules/`。种子元数据本身不写入目标文件。`status` 非 active 或 `review_by` 过期的规则不生成。多平台或包含 `generic` 时，共享契约基线写入 `AGENTS.zh.md`，核心块用 `<!-- core:start -->` 与 `<!-- core:end -->` 包裹，块内 ≤ 60 行，`core.mdc` 只做薄指针。
 
 ## 技能处理
 
-Cursor 没有与 Skill 等价的原生机制。技能正文写入 `.cursor/commands/<name>.md`，在正文首段写明执行前要读取的 `.agent/rules/*.md`，并在 `AGENTS.zh.md` 中列出触发条件。命令机制不可用时，在契约中标记 `degraded`。
+Cursor 没有与 Skill 等价的原生机制。权威技能正文只写入 `.agent/skills/<name>/SKILL.md`；`.cursor/commands/<name>.md` 为薄入口，首段指向权威技能与执行前要读取的 `.agent/rules/*.md`，并在 `AGENTS.zh.md` 中列出触发条件。不得把技能正文复制进命令文件。命令机制不可用时，在契约中标记 `degraded`；修改权威技能后重新生成入口。
 
 ## 资产盘点
 
@@ -43,7 +48,7 @@ Cursor 没有与 Skill 等价的原生机制。技能正文写入 `.cursor/comma
 
 | 范围 | 位置 |
 | --- | --- |
-| 项目 | `.cursor/rules/`、`.cursor/commands/`、`.cursor/mcp.json`、`AGENTS.zh.md` |
+| 项目 | `.agent/skills/`、`.agent/rules/`、`.cursor/rules/`、`.cursor/commands/`、`.cursor/mcp.json`、`AGENTS.zh.md` |
 | 用户 | 用户级规则与命令 |
 | 插件与工具 | 已安装扩展、MCP 服务与已配置的 Automations |
 

@@ -2,6 +2,14 @@
 
 The seed repository is versioned by `SEEDS_VERSION` using semantic versioning. Generated projects record `seed_version` in `.agent/profile.yaml` and upgrade per `protocols/en/upgrade-seeds.md`.
 
+## 1.8.0 - 2026-12-21
+
+- Add multi-platform profile field `agent.platforms` (legacy single `agent.platform` is read as a one-element list); recommend `generic` for multi-person or mixed-Agent teams.
+- Establish `.agent/` as the shared authority: canonical skills live in `.agent/skills/<name>/SKILL.md`; canonical path rule bodies live in `.agent/rules/<name>.md`; platform skill and path entries are thin pointers and must not duplicate bodies.
+- For multiple platforms or `generic`, use `AGENTS.md` as the shared contract baseline and make platform contract files thin entries.
+- Add `COL-09` shared agent baseline, 1.8.0 migration steps in the seed upgrade and loading/grow/bootstrap/verify protocols, and adapter guidance for all four platforms.
+- Extend `verify-instantiation` with shared-authority pointer checks and add a regression fixture.
+
 ## 1.7.3 - 2026-12-21
 
 - Add the `protocolization` rule (`PRO-01` to `PRO-06`): protocolize on real shared-state, multi-mechanism, or repeatable-verification needs; require one authoritative source, explicit states, declared degradation, protocol lifecycle metadata, and open extension.

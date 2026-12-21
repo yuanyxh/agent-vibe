@@ -13,6 +13,17 @@ Rules and persistent content are not injected in full by directory; they are lay
 
 Budget takes precedence over rule completeness. When over budget, move low-frequency content down to the next layer instead of compressing it into a longer always-on file.
 
+## Shared Authority and Thin Adapters
+
+`.agent/` is the shared authority; platform directories are thin entries generated from it.
+
+- Canonical state, rules, and skills live in `.agent/`; canonical skills keep the `name` and `description` header and full body at `.agent/skills/<name>/SKILL.md`.
+- `rule/path` keeps its canonical body in `.agent/rules/<name>.md`; the platform path entry carries only the platform scope header and a pointer to the canonical file.
+- A platform skill entry carries only platform fields and a pointer to `.agent/skills/<name>/SKILL.md`; the body is never duplicated into another platform directory.
+- When `agent.platforms` contains more than one platform or includes `generic`, `AGENTS.md` is the shared contract baseline and each platform contract file is a thin entry that points to `AGENTS.md` and records only platform-specific loading mappings.
+- Regenerate platform entries after changing canonical content; generated entries are not hand-edited.
+- Legacy profiles with the single `agent.platform` field are read as a one-element `agent.platforms` list.
+
 ## Rule Seed Fields
 
 ```yaml
@@ -23,7 +34,7 @@ skills: [build, review]         # required when load_via=skill
 ```
 
 - `always`: only core bottom lines are allowed. At generation time, each is compressed into a one-line summary (number + behavior + prohibition) inlined into the bootstrap contract; no separate unscoped rule file is generated, and the full text remains in the seed layer.
-- `path`: at generation time, mapped to actual globs by `path_scope` and written into a platform-recognized prefix.
+- `path`: write the canonical body to `.agent/rules/<name>.md`; at generation time map `path_scope` to actual globs and write a thin platform entry that points to the canonical file.
 - `skill`: the rule file is placed at the logical location and required to be read before execution by the body of the corresponding skill.
 - `read`: explicit degradation when the platform has no native mechanism; the trigger and path must be stated in the contract index and marked `degraded`.
 
@@ -46,10 +57,10 @@ An empty resolution means the rule does not apply to this project; skip it and r
 
 | Platform | L0 | L1 | L2 | L3 |
 | --- | --- | --- | --- | --- |
-| Claude Code | Inlined in `CLAUDE.md` | `.claude/rules/*.md` + `paths` | `.agent/rules/*.md`, read by skills | Index + read on demand |
-| Cursor | `.cursor/rules/core.mdc`, `alwaysApply: true` | `.mdc` + `globs` | `.cursor/commands/<skill>.md` references rules | Index + read on demand |
-| Codex | Inlined in `AGENTS.md` | Subdirectory `AGENTS.md`; degrade when unsupported | `.agents/skills/*/SKILL.md`, invoked via `$<name>`; fall back to `.agent/skills/` and mark degraded when the directory is unavailable | Index + read on demand |
-| Generic | Inlined in `AGENTS.md` | Degrade when no native mechanism | Index + read | Index + read |
+| Claude Code | Inlined in `CLAUDE.md` | `.claude/rules/*.md` + `paths` pointing to canonical `.agent/rules/` | `.agent/skills/*/SKILL.md` and `.agent/rules/*.md`, read via thin `.claude/skills/*/SKILL.md` entries | Index + read on demand |
+| Cursor | `.cursor/rules/core.mdc`, `alwaysApply: true` | `.mdc` + `globs` pointing to canonical `.agent/rules/` | `.agent/skills/*/SKILL.md` and `.agent/rules/*.md`, read via thin `.cursor/commands/<skill>.md` entries | Index + read on demand |
+| Codex | Inlined in `AGENTS.md` | Subdirectory `AGENTS.md` pointer; degrade when unsupported | `.agent/skills/*/SKILL.md` and `.agent/rules/*.md`, invoked via `$<name>` and thin `.agents/skills/*/SKILL.md` entries; degrade to direct read when the directory is unavailable | Index + read on demand |
+| Generic | Inlined in `AGENTS.md` | Degrade when no native mechanism | `.agent/skills/*/SKILL.md` read from the contract index | Index + read on demand |
 
 When a platform has no native mechanism, do not claim "on-demand loading"; the degradation method must be marked in the contract.
 
@@ -83,13 +94,16 @@ Maintenance triggers, modes, and mechanism classes are defined in `protocols/en/
 3. L1 must have an executable matching scope; an empty scope is treated as L0 or L3 and must not remain in L1.
 4. All `skills` of L2 must exist; if one is missing, do not generate that rule and record the reason.
 5. The index in the contract records only paths, triggers, and mechanisms, not rule bodies.
-6. After generation, check the actual loading result: in Claude Code, use `/context` to inspect Memory files; on other platforms, check according to their mechanisms.
+6. Write canonical rules and skills once under `.agent/`; generate platform entries for every platform in `agent.platforms` (legacy `agent.platform` as a one-element list) and confirm each entry points to an existing canonical file.
+7. When more than one platform is configured or `generic` is included, write the shared contract baseline to `AGENTS.md` and make each platform contract file a thin entry.
+8. After generation, check the actual loading result: in Claude Code, use `/context` to inspect Memory files; on other platforms, check according to their mechanisms.
 
 ## Prohibited
 
 - Rule files without `paths` entering `.claude/rules/` other than core.
 - Using `@import` to pull in on-demand rules; imported and referencing files load simultaneously.
 - Copying skill bodies into the contract or rule files.
+- Copying rule or skill bodies into multiple platform directories, or hand-editing generated platform entries.
 - Traversing and reading `.agent/` at startup.
 - Pretending that an "index" is native on-demand loading when the platform does not support it, without marking degradation.
 
@@ -98,4 +112,5 @@ Maintenance triggers, modes, and mechanism classes are defined in `protocols/en/
 - The line counts of the always-on file and the core are within budget.
 - Every on-demand item can point to its actual loading mechanism and trigger condition.
 - The startup read set contains only the contract and status files.
+- Each platform entry points to an existing canonical file under `.agent/`; regenerating produces no unexplained diff.
 - After deleting any on-demand file, an explicit gap appears under the corresponding trigger condition rather than a silent failure.

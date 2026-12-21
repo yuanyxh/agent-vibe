@@ -13,6 +13,7 @@ Generated projects are upgraded incrementally by seed version, not re-initialize
 - Read the project `.agent/profile.yaml`, `status.md`, `decisions.md`, and `.agent/rules/` to confirm which content has been modified by the project.
 - Output the upgrade checklist (added, modified, deprecated, conflicting) and wait for user confirmation; do not write without confirmation.
 - When upgrading from a version below 1.6.0, check whether `.agent/environment.md` has a feedback loop section; when missing, output the content to add and its location, but do not rewrite the user's file.
+- When upgrading from a version below 1.8.0: read legacy `agent.platform` as a one-element `agent.platforms` list; move skill bodies from platform directories to canonical `.agent/skills/<name>/SKILL.md` and replace platform skill files with thin entries pointing to canonical; move path rule bodies from platform rule files to `.agent/rules/<name>.md` and leave thin scope entries; record migration and conflicts in `.agent/decisions.md`.
 
 ## Classification
 

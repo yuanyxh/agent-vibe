@@ -206,10 +206,87 @@ def check_skills():
                     fail(rel(path), f"skill front matter is missing {field}")
 
 
+def agent_platforms(profile):
+    if not profile:
+        return []
+    match = re.search(r"(?m)^\s+platforms:\s*\[(.*?)\]\s*$", profile)
+    if match:
+        items = [item.strip().strip("'\"") for item in match.group(1).split(",") if item.strip()]
+        if items:
+            return items
+    block = []
+    inside = False
+    for line in profile.splitlines():
+        if re.match(r"^\s+platforms:\s*$", line):
+            inside = True
+            continue
+        if not inside:
+            continue
+        item = re.match(r"^\s+-\s+(.+?)\s*$", line)
+        if item:
+            block.append(item.group(1).strip("'\""))
+        elif line.strip():
+            break
+    if block:
+        return block
+    agent = parse_section(profile, "agent")
+    return [agent["platform"]] if agent.get("platform") else ["claude-code"]
+
+
+def version_at_least(version, minimum):
+    if not re.fullmatch(r"\d+\.\d+\.\d+", version or ""):
+        return False
+    return tuple(int(part) for part in version.split(".")) >= minimum
+
+
+def check_shared_authority(profile):
+    if not profile:
+        return
+    match = re.search(r"(?m)^seed_version:\s*(\S+)\s*$", profile)
+    if not version_at_least(match.group(1) if match else "", (1, 8, 0)):
+        return
+    platforms = agent_platforms(profile)
+    canonical = sorted(glob.glob(os.path.join(ROOT, ".agent/skills/*/SKILL.md")))
+    if not canonical:
+        fail(".agent/skills/", "no canonical skill found for shared authority")
+    for path in canonical:
+        name = os.path.basename(os.path.dirname(path))
+        ref = f".agent/skills/{name}/SKILL.md"
+        entries = {
+            "claude-code": f".claude/skills/{name}/SKILL.md",
+            "cursor": f".cursor/commands/{name}.md",
+            "codex": f".agents/skills/{name}/SKILL.md",
+        }
+        for platform in platforms:
+            entry_rel = entries.get(platform)
+            if not entry_rel:
+                continue
+            entry = os.path.join(ROOT, entry_rel)
+            if not os.path.isfile(entry):
+                fail(entry_rel, f"missing thin {platform} skill entry")
+            elif ref not in read(entry):
+                fail(entry_rel, f"skill entry does not point to {ref}")
+    for base, pattern in ((".claude/rules", "*.md"), (".cursor/rules", "*.mdc")):
+        for path in glob.glob(os.path.join(ROOT, base, pattern)):
+            name = os.path.splitext(os.path.basename(path))[0]
+            if name == "core":
+                continue
+            canonical_rule = os.path.join(ROOT, f".agent/rules/{name}.md")
+            ref = f".agent/rules/{name}.md"
+            if not os.path.isfile(canonical_rule):
+                fail(rel(path), f"path rule has no canonical source {ref}")
+            elif ref not in read(path):
+                fail(rel(path), f"path entry does not point to {ref}")
+    if len(platforms) > 1 or "generic" in platforms:
+        if not nonempty(os.path.join(ROOT, "AGENTS.md")):
+            fail("AGENTS.md", "multi-platform projects require a shared AGENTS.md baseline")
+
+
 def check_metadata():
     files = [os.path.join(ROOT, "CLAUDE.md"), os.path.join(ROOT, "AGENTS.md")]
     files += glob.glob(os.path.join(ROOT, ".claude/skills/*/SKILL.md"))
     files += glob.glob(os.path.join(ROOT, ".agents/skills/*/SKILL.md"))
+    files += glob.glob(os.path.join(ROOT, ".agent/skills/*/SKILL.md"))
     files += glob.glob(os.path.join(ROOT, ".agent/rules/*.md"))
     files += glob.glob(os.path.join(ROOT, ".claude/rules/*.md"))
     pattern = re.compile(r"(?m)^(id:\s*seed/|load_via:|grow:|emits:|applies_when:)")
@@ -362,6 +439,7 @@ check_interaction_loop(profile)
 check_profile_domain(profile)
 check_rules()
 check_skills()
+check_shared_authority(profile)
 check_metadata()
 check_dependencies(profile)
 check_hooks(profile)

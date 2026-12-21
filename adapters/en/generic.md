@@ -5,18 +5,18 @@ applies_when: { agent.platform: generic }
 
 # Generic Agent Adapter
 
-Applies to agents that support the `AGENTS.md` convention.
+Applies to agents that support the `AGENTS.md` convention. `.agent/` holds the canonical rules, skills, and state; canonical skills keep the `name`/`description` header and full body at `.agent/skills/<name>/SKILL.md`, and this adapter uses those canonical files directly without duplicated platform copies.
 
 ## Placement
 
 | Logical artifact | Target location |
 | --- | --- |
 | `rule/always` | Inlined in `AGENTS.md`, ≤ 60 lines |
-| `rule/path` | Subdirectory `AGENTS.md` (when the platform supports hierarchical reading); otherwise `.agent/rules/<name>.md` + index |
+| `rule/path` | Canonical body `.agent/rules/<name>.md`; subdirectory `AGENTS.md` pointer when the platform supports hierarchical reading, otherwise `.agent/rules/<name>.md` + index |
 | `rule/skill` | `.agent/rules/<name>.md`, referenced by the skill body |
 | `rule/read` | `.agent/rules/<name>.md`, contract index marks `degraded` |
-| `skill/<name>` | `.agent/skills/<name>/SKILL.md` |
-| `contract` | `AGENTS.md` |
+| `skill/<name>` | `.agent/skills/<name>/SKILL.md` (canonical; no platform copy) |
+| `contract` | `AGENTS.md` (shared baseline) |
 | `state/<name>` | `.agent/<name>.md` (`state/profile` is `.agent/profile.yaml`, `state/memory` is `.agent/memory/README.md`) |
 | `state/plans` | `.agent/plans/<task-slug>.md` |
 | `project/root` | Project root directory |
@@ -27,10 +27,11 @@ Applies to agents that support the `AGENTS.md` convention.
 | --- | --- | --- |
 | L0 | Inlined in `AGENTS.md` | Every session |
 | L1 | Subdirectory `AGENTS.md` | When entering that directory |
-| L2 | `.agent/skills/*/SKILL.md` body reads `.agent/rules/*.md` | When the skill is invoked |
+| L2 | `.agent/skills/*/SKILL.md` canonical skill reads `.agent/rules/*.md` | When the skill is invoked |
 | L3 | Contract index points to `.agent/` files | Explicitly read when a trigger is hit |
 
 - When the platform supports hierarchical `AGENTS.md`, use L1; when it does not, L1 degrades to index + read, and this is marked in the contract.
+- `AGENTS.md` is the shared contract baseline when multiple platforms or `generic` are configured; other platform contract files are thin entries pointing to it.
 - Content without a native mechanism must not be described as "automatically loaded"; the read action must be stated explicitly.
 - `AGENTS.md` ≤ 200 lines, core inline ≤ 60 lines, a single on-demand rule ≤ 120 lines.
 - Seed metadata is not written into target rule files. Do not generate rules whose `status` is not active or whose `review_by` has expired.

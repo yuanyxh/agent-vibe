@@ -33,7 +33,7 @@ Turn a one-sentence idea into a developable project, and let any later agent ent
 - `.agent/environment.md` contains a scriptable driving method and a feedback loop section: startup and reload command, drive entry, observation and evidence means, log paths, and script paths, with the result of one actual loop run or the degradation reason. Missing these means the base is incomplete.
 - `.agent/agent-health.md` contains a baseline, next check date, and maintenance mode; `.agent/.maintenance-state` exists.
 - The isolation decision is recorded: `.agent/sandbox.md` when isolation is generated, otherwise the reason in `.agent/status.md`.
-- Rules and skills have been instantiated at adapter locations, and the files are non-empty.
+- Rules and skills have one canonical copy under `.agent/`; each platform configured in `agent.platforms` (legacy `agent.platform` read as a one-element list) has a thin entry pointing to the canonical file, and all files are non-empty.
 - The startup contract exists and contains resident constraints, loading strategy, skill index, and work loop.
 - `.agent/research.md` exists and is non-empty; external facts have sources, versions, and query dates.
 - The agent asset inventory has conclusions, and adoption, adaptation, and rejection all have reasons.
@@ -117,10 +117,10 @@ First write the research conclusions from step 3 into `.agent/research.md`, then
 6. Engineering configuration: generate formatting, static analysis, type checking, and local hook configuration, with commands consistent with `verify.*`. Generate `pre-commit` and `commit-msg` from `seeds/scaffolds/hooks/`, replace placeholders, make them executable, and install them via `core.hooksPath`; when `repo_host=github`, generate `.github/PULL_REQUEST_TEMPLATE.md`. Hooks must cover at least `verify.format` and `verify.lint`. When `agent.maintenance_mode=hook`, generate the maintenance hook from `seeds/scaffolds/hooks/agent-maintenance` at the adapter hook location and register it; when the platform cannot hook, degrade to `advisory` and mark it in the contract.
 7. Capability growth: check each item in `seeds/en/capabilities/` and decide per `triggers` and the profile whether to generate, skip, or wait; research capabilities are already completed in step 3, register them as generated, and do not repeat. Do not generate dimensions whose context is undetermined; register the reason. Select related knowledge packs per `seeds/en/knowledge/INDEX.md` and write them into the project index.
 8. Domain growth: resolve a definition for each `project.domain` — reuse if `seeds/en/domains/` has a match, otherwise generate on the spot per `seeds/en/domains/_schema.md` and write it into the project's `.agent/domains/`; cover `core_concerns` one by one, and register reasons for uncovered items. When reusing a definition, keep the body and strip the seed metadata.
-9. Rules: filter by `applies_when`, excluding non-active and expired entries; layer per `protocols/en/loading.md`: merge `always` inline into the contract (≤ 60 lines), generate rule files with path scopes for `path`, write `skill` into `.agent/rules/` and reference it from skill bodies, and mark `read` as degraded in the contract. Strip seed metadata and keep only the body.
-10. Skills: write each file to the target location; every `SKILL.md` must have a body and state the rules to read before execution; do not create empty directories only.
-11. Startup contract: write resident constraints, loading strategy, skill index, work loop, and verification commands; write only the index and summaries, not full rule text.
-12. Use the current platform's adapter to resolve the above logical artifacts into physical paths and persist them.
+9. Rules: filter by `applies_when`, excluding non-active and expired entries; layer per `protocols/en/loading.md`: merge `always` inline into the shared contract (≤ 60 lines), write canonical `path`/`skill`/`read` rule bodies once to `.agent/rules/<name>.md`, generate thin platform scope entries for `path` that point to the canonical file, reference `skill` rules from skill bodies, and mark `read` as degraded in the contract. Strip seed metadata and keep only the body; do not duplicate rule bodies across platform directories.
+10. Skills: write each canonical skill body to `.agent/skills/<name>/SKILL.md`, then generate a thin platform entry for every configured platform that carries only platform fields and a pointer to the canonical file; do not copy the body into platform directories or create empty directories only.
+11. Startup contract: write resident constraints, loading strategy, skill index, work loop, and verification commands; write only the index and summaries, not full rule text. When more than one platform is configured or `generic` is included, write the shared baseline to `AGENTS.md` and make platform contract files thin entries pointing to it.
+12. Resolve every platform in `agent.platforms` (legacy `agent.platform` as a one-element list) with its adapter and persist the logical artifacts to physical paths; regenerate platform entries after changing canonical content.
 
 ### 7. Base verification gate
 
@@ -131,7 +131,7 @@ Run the checks in `protocols/en/verify.md` and `protocols/en/bootstrap.md`:
 - Research conclusions have sources, versions, and query dates, and adopted items map to generated artifacts.
 - The agent asset inventory conclusion exists, and no content of unknown origin was copied.
 - Engineering commands are executable.
-- Rules contain no seed metadata, and skills contain only platform fields.
+- Rules contain no seed metadata, and skills contain only platform fields; canonical `.agent/skills` exists and every platform entry points to an existing canonical rule or skill.
 - The project contains no business feature code (except the minimal skeleton).
 
 Fix any failure before proceeding to confirmation; do not proceed.
@@ -157,6 +157,7 @@ init ends here. Do not continue implementing business features or game logic wit
 - Claiming to use a technology pack that does not exist.
 - Writing a specific framework's directory conventions back into the seed layer.
 - Writing all rules at once; write only the parts matching the current profile.
+- Copying rule or skill bodies into multiple platform directories, or hand-editing generated platform entries.
 - Creating only empty directories without writing rules, skills, and contract.
 - Developing a business project directly inside the seed repository.
 - Continuing to write business features before the base is confirmed.

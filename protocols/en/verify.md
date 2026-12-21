@@ -47,6 +47,7 @@ After modifying `seeds/en/`, `protocols/en/`, or `adapters/en/`, run `scripts/ch
 | On-demand triggerable | Each `on-demand` rule has `load_via` and the corresponding mechanism exists |
 | Rule loading layered | `path` has executable `paths` or `globs`; `skill` is referenced by a skill body; `read` is marked degraded in the contract |
 | No unscoped rules | Apart from core, there are no unscoped rule files loaded by the platform in every session |
+| Shared authority | Rules and skills have one canonical copy under `.agent/`; platform entries are thin pointers; multi-platform projects use the shared `AGENTS.md` baseline |
 | Always-on budget | Bootstrap contract ≤ 200 lines; core inline ≤ 60 lines |
 | No always-on copying | The contract does not copy rule bodies, full profiles, status, decisions, or skill bodies |
 | Startup read set | "Before starting any task" reads only the contract and `.agent/status.md`, not traversing `.agent/` |

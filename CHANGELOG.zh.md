@@ -2,6 +2,14 @@
 
 种子仓库以 `SEEDS_VERSION` 为对外版本，使用语义版本。生成项目在 `.agent/profile.yaml` 记录 `seed_version`，升级按 `protocols/zh/upgrade-seeds.md` 执行。
 
+## 1.8.0 - 2026-12-21
+
+- 新增多平台画像字段 `agent.platforms`（旧单值 `agent.platform` 按单元素列表读取）；多人或混合 Agent 团队推荐包含 `generic`。
+- 确立 `.agent/` 为共享权威：技能权威正文位于 `.agent/skills/<name>/SKILL.md`；路径规则权威正文位于 `.agent/rules/<name>.md`；平台技能与路径入口为薄指针，不得复制正文。
+- 配置多个平台或包含 `generic` 时，以 `AGENTS.md` 为共享契约基线，平台契约文件只做薄入口。
+- 新增 `COL-09` 共享 agent 基线；在种子升级与 loading/grow/bootstrap/verify 协议中补充 1.8.0 迁移步骤；同步四个平台的适配器说明。
+- 扩展 `verify-instantiation` 的共享权威指针校验，并新增回归夹具。
+
 ## 1.7.3 - 2026-12-21
 
 - 新增 `protocolization` 规则（`PRO-01` 至 `PRO-06`）：按共享状态、多机制或可重复验证的真实需求协议化；要求单一权威源、显式状态、声明式降级、协议生命周期元数据与开放扩展。

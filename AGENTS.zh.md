@@ -13,7 +13,7 @@
 - `seeds/zh/domains/`：领域定义规范（`_schema.md`）与高频参考定义。领域是开放集合；未命中参考定义时现场生成，`examples/zh/domains/` 仅为写法参考。
 - `seeds/zh/knowledge/`：通用架构知识包与索引。只写问题、模式、取舍、验证与反例，不写具体项目实现；按主题加载。
 - `protocols/zh/`：生长、提炼、校验、演进、升级、加载、研究、环境探测、记忆、计划、维护协议与协议模板文档。改动协议需同步更新 `adapters/`。
-- `adapters/zh/`：平台落点映射，覆盖 Claude Code、Cursor、Codex 与通用平台，只描述位置与格式转换，不承载业务内容。
+- `adapters/zh/`：平台落点映射，覆盖 Claude Code、Cursor、Codex 与通用平台，只描述位置与格式转换，不承载业务内容；平台入口是指向共享 `.agent/` 权威的薄指针，不得复制规则或技能正文。
 - `SEEDS_VERSION`、`CHANGELOG.md`：种子仓库对外版本与变更记录；生成项目的 `seed_version` 与升级依据。
 - `tests/`：实例化校验的 golden fixture；`.github/`：推送与合并请求的种子校验。
 - `packs/`：可选技术包，由 fork 后自行添加；核心仓库不内置任何技术包。

@@ -77,7 +77,8 @@ init maintains only one profile. Questioning, growth, and verification all use i
 | `supply_chain.vulnerability_scan` | No | Derived from scale | Vulnerability scanning requirements |
 | `supply_chain.license_audit` | No | false | Whether license auditing is needed |
 | `supply_chain.sbom` | No | false | Whether a bill of materials is needed |
-| `agent.platform` | Yes | claude-code | claude-code / cursor / codex / generic |
+| `agent.platforms` | Yes | [claude-code] | Agent platforms used by the project; multi-select: claude-code / cursor / codex / generic |
+| `agent.platform` | No | Derived from `agent.platforms[0]` | Legacy single-platform field; read as a one-element list for existing projects |
 | `agent.rules_scope` | Yes | core+type+concern | Rule loading scope |
 | `agent.maintenance_cadence` | No | weekly | daily / weekly / monthly / manual |
 | `agent.maintenance_mode` | No | hook when supported, otherwise advisory | advisory / hook / scheduled |
@@ -98,7 +99,7 @@ Each round asks at most four questions, only about missing fields whose prerequi
 7. **Collaboration**: Ask about review method and changelog requirements only when `team != solo`.
 8. **Environment**: Editor and toolchain preferences, target platforms and versions, hard constraints. Do not press for items the user did not mention; register them as pending growth.
 9. **Governance and supply chain**: Openness, license, security reporting method. For production or public projects, ask about dependency update and scanning requirements.
-10. **Agent**: Platform, rule scope, maintenance cadence and mode, isolation level and egress policy.
+10. **Agent**: Platforms, rule scope, maintenance cadence and mode, isolation level and egress policy. Ask for the platform list and recommend including `generic` when the team uses mixed Agent tools or `team != solo`.
 11. **Seed version**: Do not ask; during generation, take `SEEDS_VERSION` from the seed repository and write it to `seed_version`.
 
 ## Inference rules
@@ -116,6 +117,7 @@ Fields that can be inferred from existing answers or repository facts are not as
 - When `governance.openness = public`, the license must be asked. When `scale = production`, dependency updates and vulnerability scanning are enabled by default.
 - Product names appear only as user answers or examples, never as field defaults.
 - When files such as `package.json`, `pom.xml`, or `go.mod` exist in the repository, read the facts first instead of asking.
+- `agent.platforms` defaults to `[claude-code]`; a legacy `agent.platform` is read as `[agent.platform]`. When `team != solo` or multiple Agent tools are mentioned, recommend adding `generic` so the team has a shared `AGENTS.md` baseline.
 
 ## Completeness criteria
 

@@ -42,8 +42,9 @@ touch "$ROOT/tests/fixtures/golden/.agent/agent-health.md"
 TMP=""
 BROKEN_HEALTH=""
 BROKEN_LOOP=""
+BROKEN_SHARED=""
 cleanup() {
-  for dir in "$TMP" "$BROKEN_HEALTH" "$BROKEN_LOOP"; do
+  for dir in "$TMP" "$BROKEN_HEALTH" "$BROKEN_LOOP" "$BROKEN_SHARED"; do
     if [ -n "$dir" ] && [ -d "$dir" ]; then
       mv "$dir" "${dir}.used" 2>/dev/null || true
     fi
@@ -117,4 +118,24 @@ if ! grep -q "missing feedback loop section" <<<"$output"; then
   exit 1
 fi
 
-echo "OK fixtures: golden passes, broken is rejected, commit-msg behaves correctly"
+BROKEN_SHARED="$(mktemp -d)"
+cp -R "$ROOT/tests/fixtures/golden/." "$BROKEN_SHARED/"
+python3 -I - "$BROKEN_SHARED/.claude/skills/build/SKILL.md" <<'PY'
+import sys
+path = sys.argv[1]
+with open(path, encoding="utf-8") as handle:
+    text = handle.read()
+with open(path, "w", encoding="utf-8") as handle:
+    handle.write(text.replace(".agent/skills/build/SKILL.md", ".agent/skills/missing/SKILL.md"))
+PY
+if output="$("$VERIFY" "$BROKEN_SHARED" 2>&1)"; then
+  echo "FAIL broken shared-authority skill pointer was accepted"
+  echo "$output"
+  exit 1
+fi
+if ! grep -q "skill entry does not point to" <<<"$output"; then
+  echo "FAIL broken shared-authority pointer did not trigger the shared check"
+  exit 1
+fi
+
+echo "OK fixtures: golden passes, broken is rejected, shared pointers are checked, commit-msg behaves correctly"

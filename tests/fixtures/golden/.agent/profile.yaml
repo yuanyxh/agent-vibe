@@ -1,4 +1,4 @@
-seed_version: 1.6.1
+seed_version: 1.8.0
 project:
   name: golden
   type: web
@@ -11,7 +11,7 @@ stack:
   package_manager: npm
   lockfile: package-lock.json
 agent:
-  platform: claude-code
+  platforms: [claude-code]
   rules_scope: core+type+concern
   maintenance_cadence: weekly
   maintenance_mode: hook

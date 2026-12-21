@@ -3,7 +3,7 @@ id: seed/doc/agent-contract
 kind: doc
 summary: 生成给 agent 的项目启动契约
 applies_when: { project.type: any }
-requires: [project.name, project.type, agent.platform]
+requires: [project.name, project.type, agent.platforms|agent.platform]
 grow: on-init
 emits: contract
 verify: 加载策略、技能索引、工作循环、断点规则四项齐全，常驻不超预算

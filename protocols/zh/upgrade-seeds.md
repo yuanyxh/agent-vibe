@@ -13,6 +13,7 @@
 - 读取项目 `.agent/profile.yaml`、`status.md`、`decisions.md` 与 `.agent/rules/`，确认哪些内容已被项目修改。
 - 输出升级清单（新增、修改、废弃、冲突）并等待用户确认；未确认不得写入。
 - 从低于 1.6.0 的版本升级时，检查 `.agent/environment.md` 是否含反馈回路段；缺失则输出待补内容与位置，不改写用户文件。
+- 从低于 1.8.0 的版本升级时：旧 `agent.platform` 按单元素 `agent.platforms` 读取；把平台目录中的技能正文迁到权威 `.agent/skills/<name>/SKILL.md`，平台技能文件改为指向权威文件的薄入口；把平台路径规则正文迁到 `.agent/rules/<name>.md`，平台文件只保留薄范围入口；迁移与冲突写入 `.agent/decisions.md`。
 
 ## 分类
 

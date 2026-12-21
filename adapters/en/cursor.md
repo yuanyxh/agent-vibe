@@ -5,15 +5,20 @@ applies_when: { agent.platform: cursor }
 
 # Cursor Adapter
 
+## Shared Authority
+
+`.agent/` holds the canonical rules, skills, and state; this adapter writes only thin platform entries that point to canonical files. When `agent.platforms` has more than one platform or includes `generic`, `AGENTS.md` is the shared contract baseline and platform-specific contract entries point to it.
+
 ## Placement
 
 | Logical artifact | Target location |
 | --- | --- |
-| `rule/always` | `.cursor/rules/core.mdc`, `alwaysApply: true`, ≤ 60 lines |
-| `rule/path` | `.cursor/rules/<name>.mdc`, `alwaysApply: false` + `globs` |
+| `rule/always` | `.cursor/rules/core.mdc`, `alwaysApply: true`, ≤ 60 lines; a thin pointer to `AGENTS.md` when the shared baseline exists |
+| `rule/path` | Canonical body `.agent/rules/<name>.md`; thin entry `.cursor/rules/<name>.mdc`, `alwaysApply: false` + `globs`, pointing to it |
 | `rule/skill` | `.agent/rules/<name>.md`, referenced by the corresponding command body |
 | `rule/read` | `.agent/rules/<name>.md`, contract index marks `degraded` |
-| `skill/<name>` | `.cursor/commands/<name>.md` |
+| `skill/<name>` (canonical) | `.agent/skills/<name>/SKILL.md` |
+| `skill/<name>` (entry) | `.cursor/commands/<name>.md` pointing to the canonical skill |
 | `contract` | `AGENTS.md` |
 | `state/<name>` | `.agent/<name>.md` (`state/profile` is `.agent/profile.yaml`, `state/memory` is `.agent/memory/README.md`) |
 | `state/plans` | `.agent/plans/<task-slug>.md` |
@@ -31,11 +36,11 @@ alwaysApply: <true only for core>
 
 Map from the seed header: `load_via=path` → `alwaysApply: false` + `globs`; `load_via=skill` or `read` → do not generate `.mdc`; read via the command or the contract index. Only core uses `alwaysApply: true`, merged into a single file.
 
-`description` states trigger conditions, `globs` states file scope; at least one of the two must be present, otherwise it is treated as always-on and must not be used for non-core. Seed metadata itself is not written into target files. Do not generate rules whose `status` is not active or whose `review_by` has expired. Wrap the core inline block in `AGENTS.md` with `<!-- core:start -->` and `<!-- core:end -->`, with ≤ 60 lines inside.
+`description` states trigger conditions, `globs` states file scope; at least one of the two must be present, otherwise it is treated as always-on and must not be used for non-core. Path entries carry only the scope header and a pointer to `.agent/rules/<name>.md`; canonical rule bodies live only in `.agent/rules/`. Seed metadata itself is not written into target files. Do not generate rules whose `status` is not active or whose `review_by` has expired. For multiple platforms or `generic`, write the shared contract baseline in `AGENTS.md` with `<!-- core:start -->` and `<!-- core:end -->`, with ≤ 60 lines inside, and keep `core.mdc` as a thin pointer.
 
 ## Skill Handling
 
-Cursor has no native mechanism equivalent to Skill. Write skill bodies to `.cursor/commands/<name>.md`, state in the first paragraph of the body the `.agent/rules/*.md` to read before execution, and list trigger conditions in `AGENTS.md`. When the command mechanism is unavailable, mark `degraded` in the contract.
+Cursor has no native mechanism equivalent to Skill. Write the canonical skill body only to `.agent/skills/<name>/SKILL.md`; `.cursor/commands/<name>.md` is a thin entry whose first paragraph points to the canonical skill and the `.agent/rules/*.md` to read before execution, and list trigger conditions in `AGENTS.md`. Do not copy the skill body into the command file. When the command mechanism is unavailable, mark `degraded` in the contract; regenerate entries after changing canonical skills.
 
 ## Asset Inventory
 
@@ -43,7 +48,7 @@ Read names and descriptions only, do not copy content, and do not record persona
 
 | Scope | Location |
 | --- | --- |
-| Project | `.cursor/rules/`, `.cursor/commands/`, `.cursor/mcp.json`, `AGENTS.md` |
+| Project | `.agent/skills/`, `.agent/rules/`, `.cursor/rules/`, `.cursor/commands/`, `.cursor/mcp.json`, `AGENTS.md` |
 | User | User-level rules and commands |
 | Plugins and tools | Installed extensions, MCP services, and configured Automations |
 

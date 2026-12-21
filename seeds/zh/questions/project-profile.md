@@ -77,7 +77,8 @@ init 只维护一份画像。提问、生长、校验都以它为输入。
 | `supply_chain.vulnerability_scan` | 否 | 按 scale 推导 | 漏洞扫描要求 |
 | `supply_chain.license_audit` | 否 | false | 是否需要许可证审计 |
 | `supply_chain.sbom` | 否 | false | 是否需要物料清单 |
-| `agent.platform` | 是 | claude-code | claude-code / cursor / codex / generic |
+| `agent.platforms` | 是 | [claude-code] | 项目使用的 Agent 平台，可多选：claude-code / cursor / codex / generic |
+| `agent.platform` | 否 | 由 `agent.platforms[0]` 推导 | 旧单平台字段；已有项目按单元素列表读取 |
 | `agent.rules_scope` | 是 | core+type+concern | 规则加载范围 |
 | `agent.maintenance_cadence` | 否 | weekly | daily / weekly / monthly / manual |
 | `agent.maintenance_mode` | 否 | 平台支持时 hook，否则 advisory | advisory / hook / scheduled |
@@ -98,7 +99,7 @@ init 只维护一份画像。提问、生长、校验都以它为输入。
 7. **协作**：仅在 `team != solo` 时询问审查方式与变更日志要求。
 8. **环境**：编辑器与工具链偏好、目标平台与版本、硬约束；用户未提及的项不追问，登记为待生长。
 9. **治理与供应链**：公开性、许可证、安全报告方式；生产或公开项目询问依赖更新与扫描要求。
-10. **Agent**：平台、规则范围、维护节奏与模式、隔离级别与外联策略。
+10. **Agent**：平台列表、规则范围、维护节奏与模式、隔离级别与外联策略。询问平台列表；团队使用混合 Agent 工具或 `team != solo` 时，推荐加入 `generic`。
 11. **种子版本**：不提问，生成时取种子仓库 `SEEDS_VERSION` 写入 `seed_version`。
 
 ## 推断规则
@@ -116,6 +117,7 @@ init 只维护一份画像。提问、生长、校验都以它为输入。
 - `governance.openness = public` 时许可证必问；`scale = production` 时依赖更新与漏洞扫描默认启用。
 - 产品名只作为用户回答或示例出现，不作为字段默认值。
 - 仓库中存在 `package.json`、`pom.xml`、`go.mod` 等文件时，优先读事实而不是提问。
+- `agent.platforms` 默认 `[claude-code]`；旧 `agent.platform` 按 `[agent.platform]` 读取。`team != solo` 或提到多个 Agent 工具时，推荐加入 `generic`，让团队拥有共享的 `AGENTS.md` 基线。
 
 ## 完备判据
 

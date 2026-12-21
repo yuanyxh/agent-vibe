@@ -13,6 +13,17 @@
 
 预算优先于规则完整性。超出预算时，把低频内容降到下一层，不压缩成更长的常驻文件。
 
+## 共享权威与薄适配器
+
+`.agent/` 是共享权威源；平台目录是从它生成的薄入口。
+
+- 状态、规则与技能的权威副本只放在 `.agent/`；权威技能在 `.agent/skills/<name>/SKILL.md` 保留 `name` 与 `description` 头部及完整正文。
+- `rule/path` 的权威正文放在 `.agent/rules/<name>.md`；平台路径入口只保留平台范围头部与指向权威文件的指针。
+- 平台技能入口只保留平台字段与指向 `.agent/skills/<name>/SKILL.md` 的指针；正文不得复制到其他平台目录。
+- `agent.platforms` 包含多个平台或包含 `generic` 时，`AGENTS.md` 为共享契约基线，各平台契约文件只做指向 `AGENTS.md` 的薄入口并记录平台特有的加载映射。
+- 修改权威内容后重新生成平台入口；生成入口不得手改。
+- 旧画像中的单值 `agent.platform` 按单元素 `agent.platforms` 读取。
+
 ## 规则种子字段
 
 ```yaml
@@ -23,7 +34,7 @@ skills: [build, review]         # load_via=skill 时必填
 ```
 
 - `always`：只允许核心底线。生成时每条压成一行摘要（编号 + 行为 + 禁止项）内联进启动契约，不再生成独立的无范围规则文件；完整正文留在种子层。
-- `path`：生成时按 `path_scope` 映射为实际 glob，写入平台可识别的前缀。
+- `path`：权威正文写入 `.agent/rules/<name>.md`；生成时按 `path_scope` 映射为实际 glob，写入指向权威文件的薄平台入口。
 - `skill`：规则文件放在逻辑位置，由对应技能正文要求执行前读取。
 - `read`：平台无原生机制时的显式降级；必须在契约索引写明触发与路径，并标记 `degraded`。
 
@@ -46,10 +57,10 @@ skills: [build, review]         # load_via=skill 时必填
 
 | 平台 | L0 | L1 | L2 | L3 |
 | --- | --- | --- | --- | --- |
-| Claude Code | `CLAUDE.md` 内联 | `.claude/rules/*.md` + `paths` | `.agent/rules/*.md`，由技能读取 | 索引 + 按需读取 |
-| Cursor | `.cursor/rules/core.mdc`，`alwaysApply: true` | `.mdc` + `globs` | `.cursor/commands/<skill>.md` 引用规则 | 索引 + 按需读取 |
-| Codex | `AGENTS.zh.md` 内联 | 子目录 `AGENTS.zh.md`；不支持时降级 | `.agents/skills/*/SKILL.md`，`$<name>` 调用；目录不可用时退回 `.agent/skills/` 并标记降级 | 索引 + 按需读取 |
-| 通用 | `AGENTS.zh.md` 内联 | 无原生机制时降级 | 索引 + 读取 | 索引 + 读取 |
+| Claude Code | `CLAUDE.md` 内联 | `.claude/rules/*.md` + `paths` 指向 `.agent/rules/` 权威正文 | `.agent/skills/*/SKILL.md` 与 `.agent/rules/*.md`，经薄 `.claude/skills/*/SKILL.md` 入口读取 | 索引 + 按需读取 |
+| Cursor | `.cursor/rules/core.mdc`，`alwaysApply: true` | `.mdc` + `globs` 指向 `.agent/rules/` 权威正文 | `.agent/skills/*/SKILL.md` 与 `.agent/rules/*.md`，经薄 `.cursor/commands/<skill>.md` 入口读取 | 索引 + 按需读取 |
+| Codex | `AGENTS.zh.md` 内联 | 子目录 `AGENTS.zh.md` 指针；不支持时降级 | `.agent/skills/*/SKILL.md` 与 `.agent/rules/*.md`，经 `$<name>` 与薄 `.agents/skills/*/SKILL.md` 入口读取；目录不可用时直接读取 `.agent/skills` 并标记降级 | 索引 + 按需读取 |
+| 通用 | `AGENTS.zh.md` 内联 | 无原生机制时降级 | `.agent/skills/*/SKILL.md` 由契约索引触发读取 | 索引 + 按需读取 |
 
 平台没有原生机制时，不得声称“按需加载”，必须在契约中标记降级方式。
 
@@ -83,13 +94,16 @@ skills: [build, review]         # load_via=skill 时必填
 3. L1 必须有可执行的匹配范围；范围为空视为 L0 或 L3，不得留在 L1。
 4. L2 的 `skills` 必须全部存在；缺一个则不生成该规则并登记原因。
 5. 契约中的索引只写路径、触发与机制，不写规则正文。
-6. 生成后核对实际加载结果：Claude Code 用 `/context` 查看 Memory files；其他平台按其机制核对。
+6. 规则与技能的权威副本只在 `.agent/` 写一次；为 `agent.platforms` 中的每个平台生成平台入口（旧 `agent.platform` 按单元素列表），并确认每个入口指向存在的权威文件。
+7. 配置多个平台或包含 `generic` 时，把共享契约基线写入 `AGENTS.md`，各平台契约文件只做薄入口。
+8. 生成后核对实际加载结果：Claude Code 用 `/context` 查看 Memory files；其他平台按其机制核对。
 
 ## 禁止
 
 - 无 `paths` 的规则文件除核心外进入 `.claude/rules/`。
 - 用 `@import` 引入按需规则；导入与引用文件同时加载。
 - 把技能正文复制进契约或规则文件。
+- 把规则或技能正文复制到多个平台目录，或手改生成的平台入口。
 - 启动时遍历读取 `.agent/`。
 - 在平台不支持时用“索引”冒充原生按需加载而不标记降级。
 
@@ -98,4 +112,5 @@ skills: [build, review]         # load_via=skill 时必填
 - 常驻文件行数与核心行数在预算内。
 - 每个 on-demand 项都能指出实际加载机制与触发条件。
 - 启动读取集合只含契约与状态文件。
+- 每个平台入口都指向存在的 `.agent/` 权威文件；重新生成不产生无法解释的 diff。
 - 删除任一按需文件后，对应触发条件下会出现明确缺失，而不是静默失效。

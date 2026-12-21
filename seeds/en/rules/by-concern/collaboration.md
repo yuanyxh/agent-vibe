@@ -1,9 +1,9 @@
 ---
 id: seed/rule/concern-collaboration
 kind: rule
-version: 1
-updated: 2026-10-23
-review_by: 2027-01-23
+version: 2
+updated: 2026-12-21
+review_by: 2027-06-21
 status: active
 load: on-demand
 trigger: When collaborating with multiple people, reviewing changes or handing off tasks
@@ -82,3 +82,11 @@ verify: Each rule can be checked in the collaboration process
 **Prohibited**: Passing technology selection, implementation steps, project profile values, expected answers or your own analysis process.
 
 **Verify**: Delegation content contains none of the prohibited items; execution results are based on repository facts rather than the delegator's conclusions.
+
+## COL-09 Shared agent baseline
+
+**Rule**: In multi-person or mixed-Agent teams, keep shared rules, skills, and state in `.agent/` and the shared contract in `AGENTS.md`; platform adapter files are thin generated entries that reference canonical files and must not carry forked rule or skill bodies. Regenerate and verify platform entries after changing shared content.
+
+**Prohibited**: Hand-editing generated platform entries or maintaining divergent copies of the same rule or skill across platforms.
+
+**Verify**: Every platform entry points to an existing canonical file under `.agent/`; regenerating produces no unexplained diff.

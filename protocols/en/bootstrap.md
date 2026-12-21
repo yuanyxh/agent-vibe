@@ -22,9 +22,9 @@ The following must actually exist and be non-empty in the target project:
 | `.agent/research.md` | Contains version baseline, practice checklist, agent asset inventory, sources, and accept/reject reasons |
 | `.agent/domains/<name>.md` | One per domain |
 | `.agent/knowledge/README.md` | Contains topics and trigger conditions |
-| Rule files | Placed in layers per `protocols/en/loading.md`; core inlined, the rest may point to actual mechanisms |
-| Skill files | At least one valid skill; header contains only platform fields; body states the rules to read |
-| Bootstrap contract | Contains always-on constraints, loading strategy, skill index, work loop, and verification commands |
+| Rule files | Canonical bodies under `.agent/rules/`; `path` scope entries are thin platform entries pointing to canonical; core is inlined per `protocols/en/loading.md` |
+| Skill files | At least one canonical skill at `.agent/skills/<name>/SKILL.md`; each configured platform has a thin entry pointing to it; headers contain only platform fields |
+| Bootstrap contract | Contains always-on constraints, loading strategy, skill index, work loop, and verification commands; multi-platform projects use `AGENTS.md` as the shared baseline and platform contract files as thin entries |
 | Engineering configuration | Formatting, static checks, type checks, ignore rules |
 | Local hooks | `pre-commit` and `commit-msg` executable, `core.hooksPath` set, commands consistent with `verify.format` / `verify.lint` |
 | PR template | `.github/PULL_REQUEST_TEMPLATE.md` exists when `repo_host=github` |
@@ -39,8 +39,8 @@ The following must actually exist and be non-empty in the target project:
 5. Generate the project skeleton and engineering configuration.
 6. Grow capabilities and domain definitions.
 7. Generate the loading checklist per `protocols/en/loading.md`: the layer, trigger, and mechanism for each item.
-8. Instantiate rules and skills, writing file by file; creating only directories is forbidden.
-9. Generate the bootstrap contract, inlining only always-on content and the index.
+8. Instantiate canonical rules and skills once under `.agent/`, then generate thin platform entries for every configured platform, writing file by file; creating only directories is forbidden.
+9. Generate the bootstrap contract, inlining only always-on content and the index; for multiple platforms or `generic`, write the shared baseline to `AGENTS.md` and platform contract entries as thin pointers.
 10. Verify that everything is non-empty, executable, and within budget.
 11. Output the base checklist and wait for user confirmation.
 12. End init after user confirmation.
@@ -52,6 +52,7 @@ The following must actually exist and be non-empty in the target project:
 - Check research: `.agent/research.md` exists; external facts have sources, versions, and dates; accepted items have mappings.
 - Run engineering commands: format check, static check, build.
 - Check that skill headers contain only platform-recognized fields and rules contain no seed metadata.
+- Check shared authority: canonical `.agent/skills` exists; every platform entry points to an existing canonical file; no duplicated rule or skill bodies across platform directories.
 - Check loading: always-on ≤ 200 lines, core inlined ≤ 60 lines, no unscoped rules other than core.
 - Check that every on-demand item has an actual mechanism; mark degradation when no native mechanism exists.
 - Check that the startup read set contains only the contract and status files.

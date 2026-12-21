@@ -5,18 +5,18 @@ applies_when: { agent.platform: generic }
 
 # 通用 Agent 适配
 
-适用于支持 `AGENTS.zh.md` 约定的 Agent。
+适用于支持 `AGENTS.zh.md` 约定的 Agent。`.agent/` 保存权威规则、技能与状态；权威技能在 `.agent/skills/<name>/SKILL.md` 保留 `name`/`description` 头部与完整正文，本适配器直接使用权威文件，不添加重复的平台副本。
 
 ## 落点
 
 | 逻辑产物 | 目标位置 |
 | --- | --- |
 | `rule/always` | `AGENTS.zh.md` 内联，≤ 60 行 |
-| `rule/path` | 子目录 `AGENTS.zh.md`（平台支持层级读取时）；否则 `.agent/rules/<name>.md` + 索引 |
+| `rule/path` | 权威正文 `.agent/rules/<name>.md`；平台支持层级读取时用子目录 `AGENTS.zh.md` 指针，否则 `.agent/rules/<name>.md` + 索引 |
 | `rule/skill` | `.agent/rules/<name>.md`，由技能正文指向 |
 | `rule/read` | `.agent/rules/<name>.md`，契约索引标记 `degraded` |
-| `skill/<name>` | `.agent/skills/<name>/SKILL.md` |
-| `contract` | `AGENTS.zh.md` |
+| `skill/<name>` | `.agent/skills/<name>/SKILL.md`（权威，无平台副本） |
+| `contract` | `AGENTS.zh.md`（共享基线） |
 | `state/<name>` | `.agent/<name>.md`（`state/profile` 为 `.agent/profile.yaml`，`state/memory` 为 `.agent/memory/README.md`） |
 | `state/plans` | `.agent/plans/<task-slug>.md` |
 | `project/root` | 项目根目录 |
@@ -27,10 +27,11 @@ applies_when: { agent.platform: generic }
 | --- | --- | --- |
 | L0 | `AGENTS.zh.md` 内联 | 每次会话 |
 | L1 | 子目录 `AGENTS.zh.md` | 进入该目录时 |
-| L2 | `.agent/skills/*/SKILL.md` 正文读取 `.agent/rules/*.md` | 技能被调用时 |
+| L2 | `.agent/skills/*/SKILL.md` 权威技能读取 `.agent/rules/*.md` | 技能被调用时 |
 | L3 | 契约索引指向 `.agent/` 文件 | 命中触发时显式读取 |
 
 - 平台支持层级 `AGENTS.zh.md` 时用 L1；不支持时 L1 降级为索引 + 读取，并在契约中标记。
+- 配置多个平台或包含 `generic` 时，`AGENTS.zh.md` 为共享契约基线，其他平台契约文件只做指向它的薄入口。
 - 没有原生机制的内容不得写成“自动加载”，必须写明读取动作。
 - `AGENTS.zh.md` ≤ 200 行，核心内联 ≤ 60 行，单个按需规则 ≤ 120 行。
 - 种子元数据不写入目标规则文件。`status` 非 active 或 `review_by` 过期的规则不生成。

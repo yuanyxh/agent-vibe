@@ -3,7 +3,7 @@ id: seed/doc/agent-contract
 kind: doc
 summary: Project bootstrap contract generated for the agent
 applies_when: { project.type: any }
-requires: [project.name, project.type, agent.platform]
+requires: [project.name, project.type, agent.platforms|agent.platform]
 grow: on-init
 emits: contract
 verify: Loading strategy, skill index, work loop, and breakpoint rules are all present, and the always-on content stays within budget

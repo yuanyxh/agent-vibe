@@ -5,16 +5,21 @@ applies_when: { agent.platform: claude-code }
 
 # Claude Code 适配
 
+## 共享权威
+
+`.agent/` 保存权威规则、技能与状态；本适配器只写指向权威文件的薄平台入口。`agent.platforms` 包含多个平台或包含 `generic` 时，`AGENTS.md` 为共享契约基线，`CLAUDE.md` 为指向它的薄入口。
+
 ## 落点
 
 | 逻辑产物 | 目标位置 |
 | --- | --- |
-| `skill/<name>` | `.claude/skills/<name>/SKILL.md` |
-| `rule/always` | 内联进 `CLAUDE.md`，不单独成文件 |
-| `rule/path` | `.claude/rules/<name>.md`，头部只有 `paths` |
+| `skill/<name>`（权威） | `.agent/skills/<name>/SKILL.md` |
+| `skill/<name>`（入口） | `.claude/skills/<name>/SKILL.md`，头部 `name`/`description` 加指向权威文件的指针 |
+| `rule/always` | 内联进契约，不单独成文件 |
+| `rule/path` | 权威正文 `.agent/rules/<name>.md`；薄入口 `.claude/rules/<name>.md`，仅含 `paths` 并指向权威正文 |
 | `rule/skill` | `.agent/rules/<name>.md`，由对应技能正文指向 |
 | `rule/read` | `.agent/rules/<name>.md`，契约索引标记降级 |
-| `contract` | `CLAUDE.md` |
+| `contract` | `CLAUDE.md`；多平台或包含 `generic` 时为 `AGENTS.md` 共享基线加薄 `CLAUDE.md` 入口 |
 | `state/<name>` | `.agent/<name>.md`（`state/profile` 为 `.agent/profile.yaml`，`state/memory` 为 `.agent/memory/README.md`） |
 | `state/plans` | `.agent/plans/<task-slug>.md` |
 | `project/root` | 项目根目录 |
@@ -22,7 +27,9 @@ applies_when: { agent.platform: claude-code }
 
 ## 技能格式
 
-`SKILL.md` 使用以下头部：
+权威技能正文只放在 `.agent/skills/<name>/SKILL.md`，正文写目标与完成条件，随后写步骤、产物与禁止事项。技能内引用的其他文件使用相对路径，并说明加载时机。
+
+`.claude/skills/<name>/SKILL.md` 入口只保留以下头部与指针正文：
 
 ```yaml
 ---
@@ -31,14 +38,16 @@ description: 何时触发，包含用户可能的说法
 ---
 ```
 
-正文首段写目标与完成条件，随后写步骤、产物与禁止事项。技能内引用的其他文件使用相对路径，并说明加载时机。
+```text
+执行前读取 `.agent/skills/<name>/SKILL.md` 并遵循。
+```
 
-种子头部的 `id`、`kind`、`version`、`updated`、`review_by`、`status`、`load`、`load_via`、`path_scope`、`skills`、`trigger`、`summary`、`applies_when`、`requires`、`grow`、`emits`、`verify` 只用于生长时匹配，**不得写入目标文件**。目标 `SKILL.md` 只保留 `name` 与 `description`；路径规则只保留平台字段 `paths`，其余规则只写正文。
+种子头部的 `id`、`kind`、`version`、`updated`、`review_by`、`status`、`load`、`load_via`、`path_scope`、`skills`、`trigger`、`summary`、`applies_when`、`requires`、`grow`、`emits`、`verify` 只用于生长时匹配，**不得写入目标文件**。目标 `SKILL.md` 只保留 `name` 与 `description`；路径规则只保留平台字段 `paths`，其余规则只写 `.agent/rules/` 下的正文。
 
 ## 规则格式
 
-- `rule/always`：合并内联到 `CLAUDE.md`，每条压成一行摘要（编号 + 行为 + 禁止项），总行数 ≤ 60；完整正文不进项目。
-- `rule/path`：写入 `.claude/rules/<name>.md`，YAML 头部只允许 `paths`，值为 glob 列表。
+- `rule/always`：合并内联到契约，每条压成一行摘要（编号 + 行为 + 禁止项），总行数 ≤ 60；完整正文不进项目。
+- `rule/path`：权威正文写入 `.agent/rules/<name>.md`；`.claude/rules/<name>.md` 作为薄范围入口，YAML 头部只允许 `paths`，值为 glob 列表，正文指向权威文件。
 - `rule/skill`：写入 `.agent/rules/<name>.md`，由技能正文要求执行前读取。
 - `rule/read`：写入 `.agent/rules/<name>.md`，在契约索引标记 `degraded`。
 
@@ -55,7 +64,7 @@ description: 何时触发，包含用户可能的说法
 5. 运行时约定：自检、事实优先、授权边界、输出、文件、工具、记忆、计划台账、平台中立。
 6. 自学习位置与断点规则。
 
-契约只写索引与摘要，不复制规则、画像、状态、决策或技能正文。核心内联块用 `<!-- core:start -->` 与 `<!-- core:end -->` 包裹，块内 ≤ 60 行。
+`agent.platforms` 包含多个平台或包含 `generic` 时，把完整契约写入 `AGENTS.md`，`CLAUDE.md` 只做指向 `AGENTS.md` 的薄入口并记录 Claude 特有的加载映射与钩子说明；否则 `CLAUDE.md` 即契约。契约只写索引与摘要，不复制规则、画像、状态、决策或技能正文。核心内联块用 `<!-- core:start -->` 与 `<!-- core:end -->` 包裹，块内 ≤ 60 行。
 
 ## 钩子与调度
 
@@ -75,7 +84,7 @@ description: 何时触发，包含用户可能的说法
 
 | 范围 | 位置 |
 | --- | --- |
-| 项目 | `.claude/skills/`、`.claude/rules/`、`.claude/agents/`、`.claude/commands/`、`.claude/hooks/`、`.claude/settings.json`、`.claude/scheduled_tasks.json`、`CLAUDE.md` |
+| 项目 | `.agent/skills/`、`.agent/rules/`、`.claude/skills/`、`.claude/rules/`、`.claude/agents/`、`.claude/commands/`、`.claude/hooks/`、`.claude/settings.json`、`.claude/scheduled_tasks.json`、`CLAUDE.md`、`AGENTS.md` |
 | 用户 | `~/.claude/skills/`、`~/.claude/agents/`、`~/.claude/CLAUDE.md` |
 | 插件与工具 | 已安装插件、MCP 服务列表 |
 
@@ -87,11 +96,12 @@ description: 何时触发，包含用户可能的说法
 | --- | --- | --- |
 | L0 | `CLAUDE.md` | 每次会话 |
 | L1 | `.claude/rules/*.md` 的 `paths` | 操作匹配文件时自动加载 |
-| L2 | `.claude/skills/*/SKILL.md` 正文读取 `.agent/rules/*.md` | 技能被调用时 |
+| L2 | 薄 `.claude/skills/*/SKILL.md` 入口读取权威 `.agent/skills/*/SKILL.md` 与 `.agent/rules/*.md` | 技能被调用时 |
 | L3 | 契约索引指向 `.agent/` 文件 | 命中触发时显式读取 |
 
 - 禁止用 `@import` 引入按需规则；导入内容与引用文件同时加载。
 - 常驻总量控制在 200 行以内；超出时把低频内容降到 L1~L3。
-- 技能 `description` 只写触发条件，正文写步骤与要读取的规则路径。
+- 技能 `description` 只写触发条件；权威正文写步骤与要读取的规则路径，平台入口只指向它。
+- 修改 `.agent/` 内容后重新生成 `.claude/skills/` 与 `.claude/rules/` 入口，不得手改生成入口。
 - 生成后用 `/context` 核对 Memory files，用 `InstructionsLoaded` 钩子核对懒加载原因。
 - `status` 非 `active` 的规则不生成；`review_by` 过期先按 `protocols/zh/evolve.md` 复核。
