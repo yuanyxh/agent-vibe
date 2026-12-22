@@ -1,9 +1,9 @@
 ---
 id: seed/rule/concern-engineering
 kind: rule
-version: 1
-updated: 2026-10-23
-review_by: 2027-01-23
+version: 2
+updated: 2026-12-22
+review_by: 2027-03-22
 status: active
 load: on-demand
 trigger: When configuring formatting, static analysis, type checking or local hooks
@@ -35,13 +35,13 @@ verify: Each rule corresponds to an executable command or configuration file
 
 **Verify**: The lint command exits with code 0, and every ignored item has a rationale.
 
-## ENG-03 Type checking
+## ENG-03 Strong type checking
 
-**Rule**: When the language supports static typing, include the type-check command in the quality gate; public interfaces must have type annotations.
+**Rule**: Strong type checking is mandatory: whenever the language or ecosystem supports static types, enable strict checking and include the type-check command in the quality gate; public interfaces must have complete type annotations; non-strong type definitions (including implicit arbitrary types, dynamic typing, missing annotations, and type assertions that bypass checks) are prohibited unless necessary, and every exception must state its reason and stay within the smallest boundary.
 
-**Prohibited**: Bypassing checks with an arbitrary type.
+**Prohibited**: Bypassing checks with arbitrary types; introducing non-strong type definitions without a recorded reason.
 
-**Verify**: The type-check command passes, and the interface list has annotations.
+**Verify**: The strict type-check command passes; the public interface list has complete annotations; every non-strong type definition has a recorded reason and the smallest boundary.
 
 ## ENG-04 Consistent editors
 
@@ -74,3 +74,11 @@ verify: Each rule corresponds to an executable command or configuration file
 **Prohibited**: Substituting committed generated artifacts for reproducible builds.
 
 **Verify**: Ignore rules cover every category of generated artifacts.
+
+## ENG-08 Programmatic detection
+
+**Rule**: Programmatic detection is mandatory: every check, validation, and defect detection must be implemented as executable commands, scripts, assertions, or automated rules wired into local hooks and CI; manual inspection may supplement it but never replace it.
+
+**Prohibited**: Relying on manual reading, experience, or memory to detect formatting, static, type, dependency, or regression issues; documenting a check without an executable entry point.
+
+**Verify**: Every check has an executable command or script with a deterministic exit code, and a failing check fails the quality gate.

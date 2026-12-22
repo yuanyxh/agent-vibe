@@ -2,6 +2,12 @@
 
 The seed repository is versioned by `SEEDS_VERSION` using semantic versioning. Generated projects record `seed_version` in `.agent/profile.yaml` and upgrade per `protocols/en/upgrade-seeds.md`.
 
+## 1.9.0 - 2026-12-22
+
+- Strengthen `ENG-03` to mandatory strong type checking: enable strict checking where the language or ecosystem supports static types, include it in the quality gate, and prohibit non-strong type definitions unless necessary with a recorded reason.
+- Add `ENG-08`: every check, validation, and defect detection must be programmatic with executable commands or scripts wired into local hooks and CI; manual inspection only supplements it.
+- Sync the seed version badges in both READMEs with `SEEDS_VERSION`.
+
 ## 1.8.0 - 2026-12-21
 
 - Add multi-platform profile field `agent.platforms` (legacy single `agent.platform` is read as a one-element list); recommend `generic` for multi-person or mixed-Agent teams.

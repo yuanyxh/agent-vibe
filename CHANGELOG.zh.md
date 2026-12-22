@@ -2,6 +2,12 @@
 
 种子仓库以 `SEEDS_VERSION` 为对外版本，使用语义版本。生成项目在 `.agent/profile.yaml` 记录 `seed_version`，升级按 `protocols/zh/upgrade-seeds.md` 执行。
 
+## 1.9.0 - 2026-12-22
+
+- 强化 `ENG-03` 为强制强类型检查：语言或生态支持静态类型时启用严格检查并纳入质量门；非必要情况禁止非强类型定义，确需使用时必须写明理由。
+- 新增 `ENG-08`：所有检查、校验与缺陷检测必须程序化，提供可执行命令或脚本并接入本地钩子与 CI；人工检查只能补充。
+- 两个 README 的版本徽章与 `SEEDS_VERSION` 同步。
+
 ## 1.8.0 - 2026-12-21
 
 - 新增多平台画像字段 `agent.platforms`（旧单值 `agent.platform` 按单元素列表读取）；多人或混合 Agent 团队推荐包含 `generic`。
