@@ -3,6 +3,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 exec python3 -I - "$ROOT" "$@" <<'PY'
+import datetime
 import glob
 import os
 import re
@@ -124,6 +125,11 @@ def check_states(profile):
             fail(".agent/agent-health.md", "missing or empty")
     if not os.path.isfile(os.path.join(ROOT, ".agent/.maintenance-state")):
         warn(".agent/.maintenance-state", "missing; maintenance throttling cannot be verified")
+    if not nonempty(os.path.join(ROOT, ".agent/rule-constraints.md")):
+        if version_at_least(version, (1, 11, 0)):
+            fail(".agent/rule-constraints.md", "missing or empty")
+        else:
+            warn(".agent/rule-constraints.md", "missing; upgrade to 1.11.0 adds the rule constraint registry")
 
 
 def check_interaction_loop(profile):
@@ -428,6 +434,260 @@ def check_maintenance(profile):
     warn(".agent/profile.yaml", "maintenance_mode=hook but the hook configuration does not mention hooks or maintenance")
 
 
+def table_rows(text, headers):
+    lines = text.splitlines()
+    rows = []
+    i = 0
+    while i < len(lines):
+        line = lines[i].strip()
+        if line.startswith("|"):
+            cells = [cell.strip() for cell in line.strip("|").split("|")]
+            if cells in headers:
+                j = i + 2
+                while j < len(lines) and lines[j].strip().startswith("|"):
+                    row = [cell.strip() for cell in lines[j].strip().strip("|").split("|")]
+                    if len(row) == len(cells):
+                        rows.append(row)
+                    j += 1
+                i = j
+                continue
+        i += 1
+    return rows
+
+
+CONSTRAINT_HEADERS = (
+    ["Rule", "Constraint", "Quality gate", "Verified on"],
+    ["规则", "约束", "质量门", "最近验证"],
+)
+EXCEPTION_HEADERS = (
+    ["Rule", "Reason", "Owner", "Review by", "Backlog"],
+    ["规则", "理由", "负责人", "复核日期", "待办"],
+)
+BACKLOG_HEADERS = (
+    ["ID", "Item", "Priority and status", "Source and notes"],
+    ["编号", "事项", "优先级与状态", "来源与备注"],
+)
+WATCHLIST_HEADERS = (
+    ["Source", "Scope", "Cadence", "Last checked"],
+    ["来源", "范围", "检查频率", "上次核对"],
+)
+
+
+def placeholder(cell):
+    value = cell.strip()
+    return not value or value.startswith("<") or "{{" in value or value in ("YYYY-MM-DD", "YYYYMMDD-NNN")
+
+
+def valid_date(value):
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        return None
+    try:
+        return datetime.date.fromisoformat(value)
+    except ValueError:
+        return None
+
+
+def check_rule_constraints(profile):
+    path = os.path.join(ROOT, ".agent/rule-constraints.md")
+    if not nonempty(path) or not profile:
+        return
+    text = read(path)
+    verify = parse_section(profile, "verify")
+    today = datetime.date.today()
+
+    def file_at(value):
+        if not value or value.startswith("/") or ".." in value.split("/"):
+            return None
+        return os.path.join(ROOT, value)
+
+    def gate_content(label, rule):
+        kind, sep, value = label.partition(":")
+        if not sep or kind not in ("verify", "hook", "ci") or not value:
+            fail(".agent/rule-constraints.md", f"constraint for {rule} has invalid quality gate: {label}")
+            return None
+        if kind == "verify":
+            command = verify.get(value, "")
+            if not command or command == "none":
+                fail(".agent/rule-constraints.md", f"constraint for {rule} references missing verify.{value}")
+                return None
+            return command
+        target = file_at(value)
+        if not target or not os.path.isfile(target):
+            fail(".agent/rule-constraints.md", f"quality gate for {rule} does not exist: {label}")
+            return None
+        if kind == "hook" and not os.access(target, os.X_OK):
+            fail(".agent/rule-constraints.md", f"quality gate hook for {rule} is not executable: {label}")
+            return None
+        return read(target)
+
+    def constraint_token(label, rule):
+        if label.startswith("verify."):
+            kind, value = "verify", label.split(".", 1)[1]
+        else:
+            kind, sep, value = label.partition(":")
+            if not sep:
+                kind, value = "", ""
+        if kind not in ("verify", "script", "hook", "ci") or not value:
+            fail(".agent/rule-constraints.md", f"constraint for {rule} uses an unknown format: {label}")
+            return None
+        if kind == "verify":
+            command = verify.get(value, "")
+            if not command or command == "none":
+                fail(".agent/rule-constraints.md", f"constraint for {rule} references missing verify.{value}")
+                return None
+            return command
+        target = file_at(value)
+        if not target or not os.path.isfile(target):
+            fail(".agent/rule-constraints.md", f"constraint for {rule} does not exist: {label}")
+            return None
+        if kind in ("script", "hook") and not os.access(target, os.X_OK):
+            fail(".agent/rule-constraints.md", f"constraint for {rule} is not executable: {label}")
+            return None
+        return os.path.basename(value)
+
+    backlog = {}
+    backlog_path = os.path.join(ROOT, ".agent/backlog.md")
+    if os.path.isfile(backlog_path):
+        for row in table_rows(read(backlog_path), BACKLOG_HEADERS):
+            if re.fullmatch(r"todo-\d{8}-\d+", row[0]):
+                backlog[row[0]] = row[2].lower()
+
+    constrained, excepted = set(), set()
+    for row in table_rows(text, CONSTRAINT_HEADERS):
+        rule = row[0]
+        if placeholder(rule):
+            continue
+        constrained.add(rule)
+        if any(placeholder(cell) for cell in row):
+            fail(".agent/rule-constraints.md", f"constraint entry for {rule} has an empty or placeholder field")
+            continue
+        token = constraint_token(row[1], rule)
+        if token is None:
+            continue
+        gate = gate_content(row[2], rule)
+        if gate is not None and token.lower() not in gate.lower():
+            fail(".agent/rule-constraints.md", f"quality gate {row[2]} does not run the constraint for {rule}: {row[1]}")
+        verified = valid_date(row[3])
+        if not verified:
+            fail(".agent/rule-constraints.md", f"constraint for {rule} has invalid Verified on date: {row[3]}")
+        elif verified > today:
+            fail(".agent/rule-constraints.md", f"constraint for {rule} has a future Verified on date: {row[3]}")
+
+    for row in table_rows(text, EXCEPTION_HEADERS):
+        rule = row[0]
+        if placeholder(rule):
+            continue
+        excepted.add(rule)
+        if any(placeholder(cell) for cell in row[1:]):
+            fail(".agent/rule-constraints.md", f"text-only exception for {rule} has an empty or placeholder field")
+            continue
+        review = valid_date(row[3])
+        if not review:
+            fail(".agent/rule-constraints.md", f"text-only exception for {rule} has invalid Review by date: {row[3]}")
+        elif review < today:
+            fail(".agent/rule-constraints.md", f"text-only exception for {rule} is past its Review by date: {row[3]}")
+        item = row[4]
+        if item not in backlog:
+            fail(".agent/rule-constraints.md", f"text-only exception for {rule} references a missing backlog item: {item}")
+        elif any(word in backlog[item] for word in ("done", "dropped", "完成", "放弃")):
+            fail(".agent/rule-constraints.md", f"text-only exception for {rule} references a closed backlog item: {item}")
+
+    for rule in sorted(constrained & excepted):
+        fail(".agent/rule-constraints.md", f"rule {rule} is listed as both a constraint and a text-only exception")
+
+
+def check_research(profile):
+    if not profile:
+        return
+    path = os.path.join(ROOT, ".agent/research.md")
+    if not nonempty(path):
+        return
+    version = ""
+    match = re.search(r"(?m)^seed_version:\s*(\S+)\s*$", profile)
+    if match:
+        version = match.group(1)
+    agent = parse_section(profile, "agent")
+    raw_days = agent.get("research_review_days", "90")
+    try:
+        days = int(raw_days)
+    except ValueError:
+        days = 90
+        fail(".agent/profile.yaml", f"agent.research_review_days must be an integer: {raw_days}")
+    if days <= 0:
+        fail(".agent/profile.yaml", f"agent.research_review_days must be positive: {days}")
+        days = 90
+    dates = []
+    for value in re.findall(r"(?:Query date|查询日期)\s*[:：]\s*(\d{4}-\d{2}-\d{2})", read(path), re.I):
+        parsed = valid_date(value)
+        if parsed:
+            dates.append(parsed)
+    label = ".agent/research.md"
+    if not dates:
+        if version_at_least(version, (1, 12, 0)):
+            fail(label, "missing query date (Query date or 查询日期: YYYY-MM-DD)")
+        else:
+            warn(label, "missing machine-readable query date; upgrade to 1.12.0 requires it")
+        return
+    today = datetime.date.today()
+    earliest = min(dates)
+    if earliest > today:
+        fail(label, f"research query date is in the future: {earliest.isoformat()}")
+        return
+    age = (today - earliest).days
+    if age > days:
+        message = f"research brief is stale: query date {earliest.isoformat()} is {age} days old, exceeds {days} days"
+        if version_at_least(version, (1, 12, 0)):
+            fail(label, message)
+        else:
+            warn(label, message)
+
+
+def check_upstream_sources(profile):
+    if not profile:
+        return
+    label = ".agent/upstream-sources.md"
+    path = os.path.join(ROOT, label)
+    version = ""
+    match = re.search(r"(?m)^seed_version:\s*(\S+)\s*$", profile)
+    if match:
+        version = match.group(1)
+    if not nonempty(path):
+        if version_at_least(version, (1, 12, 0)):
+            fail(label, "missing or empty")
+        else:
+            warn(label, "missing; upgrade to 1.12.0 adds the upstream source registry")
+        return
+    text = read(path)
+    today = datetime.date.today()
+    seen = 0
+    for row in table_rows(text, WATCHLIST_HEADERS):
+        if placeholder(row[0]):
+            continue
+        seen += 1
+        if any(placeholder(cell) for cell in row):
+            fail(label, f"upstream source {row[0]} has an empty or placeholder field")
+            continue
+        cadence = re.fullmatch(r"(\d+)d", row[2])
+        if not cadence or int(cadence.group(1)) <= 0:
+            fail(label, f"upstream source {row[0]} has invalid cadence: {row[2]}")
+            continue
+        checked = valid_date(row[3])
+        if not checked:
+            fail(label, f"upstream source {row[0]} has invalid Last checked date: {row[3]}")
+            continue
+        if checked > today:
+            fail(label, f"upstream source {row[0]} has a future Last checked date: {row[3]}")
+            continue
+        next_check = checked + datetime.timedelta(days=int(cadence.group(1)))
+        remaining = (next_check - today).days
+        if remaining < 0:
+            fail(label, f"upstream source check is stale: {row[0]} last checked {row[3]}")
+        elif remaining <= 14:
+            warn(label, f"upstream source check is due within 14 days: {row[0]}")
+    if seen == 0:
+        fail(label, "upstream source registry has no tracked rows")
+
+
 if not os.path.isdir(ROOT):
     print(f"FAIL target directory does not exist: {ROOT}")
     sys.exit(1)
@@ -444,6 +704,9 @@ check_metadata()
 check_dependencies(profile)
 check_hooks(profile)
 check_maintenance(profile)
+check_rule_constraints(profile)
+check_research(profile)
+check_upstream_sources(profile)
 
 print(f"checked instantiation {ROOT} | {len(fails)} errors | {len(warns)} warnings")
 for line in fails:

@@ -51,3 +51,4 @@ Each entry contains only five parts:
 
 - New knowledge packs enter the project first; after repeated verification, abstract them according to `protocols/en/distill.md`.
 - Mark outdated entries or entries that conflict with current standards for review; do not silently keep them.
+- Check `sources` and `review_by`; when due or when an upstream standard changes, re-verify per `protocols/en/methodology-refresh.md` and update the version.

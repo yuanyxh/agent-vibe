@@ -2,6 +2,30 @@
 
 种子仓库以 `SEEDS_VERSION` 为对外版本，使用语义版本。生成项目在 `.agent/profile.yaml` 记录 `seed_version`，升级按 `protocols/zh/upgrade-seeds.md` 执行。
 
+## 1.12.0 - 2026-12-24
+
+- 新增 `protocols/{en,zh}/methodology-refresh.md`，定义对种子规则、能力、知识包与项目研究结论所依赖外部标准的周期性复核。
+- 新增 `UPSTREAM_SOURCES.md` 与 `UPSTREAM_SOURCES.zh.md` 作为种子仓库来源登记表，并新增 `seeds/{en,zh}/docs/upstream-sources.md` 文档种子供生成项目使用。
+- 画像新增 `agent.research_review_days`（默认 90 天），并把来源登记与研究时效接入 `init`、`bootstrap`、`loading`、`maintenance`、`steward`、`evolve`、`verify`、`upgrade-seeds`、`capabilities/best-practices` 与 `capabilities/knowledge`。
+- 扩展 `scripts/verify-seeds.sh`：要求知识包 `sources` 非空，`review_by` 或登记表条目进入 14 天窗口时告警，校验登记表行格式，并新增可选的 `--check-links` URL 可达性检查。
+- 扩展 `scripts/verify-instantiation.sh`：按 `agent.research_review_days` 校验 `.agent/research.md` 查询日期，校验 `.agent/upstream-sources.md` 的检查频率与上次核对日期；新增研究过期与来源过期夹具。
+- 修复 `AGENTS.zh.md` 与 `README.zh.md` 中重复的 `seeds/zh/` 条目。
+- 两个 README 的版本徽章与 `SEEDS_VERSION` 同步。
+
+## 1.11.0 - 2026-12-24
+
+- 新增 `debuggability` 规则（`DBG-01` 至 `DBG-05`）：可复现入口、失败上下文、按环境的诊断开关、可回放证据与可维护的诊断残留。
+- 新增 `traceability` 规则（`TRC-01` 至 `TRC-06`）：状态变更审计记录、端到端还原、变更链路、决策记录保留、证据留存与完整、追踪数据隐私。
+- 升级 `observability` 规则至版本 2：适用于全部项目类型，覆盖后台与定时任务，新增结构化信号（`OBS-05`）与失败路径信号（`OBS-06`），告警与成本规则改为以实际存在为前提。
+- 将 `observability`、`debuggability`、`traceability` 接入 `build`、`review`、`hunt`、`operate`、`ship` 的规则读取；审查优先级清单新增可观测性、可调试性与可追溯性检查。
+- 收紧规则边界：`OBS-01` 负责关联标识的生成与传播，`DBG-02` 保留错误上下文并引用该标识，`TRC-02` 负责还原；明确 `OBS-04`/`TRC-06` 与 `OBS-06`/`DBG-02` 的边界；补充对 `TST-02`、`TST-07`、`VCS-06`、`VCS-02`、`DPL-04`、`DOC-04`、`DEC-01` 与 `DEC-03` 的交叉引用；三项关注点规则统一为 `grow: on-init` 与 `requires: []`。
+- 更新 `knowledge/observability.md`、`debugging-playbook.md` 与 `interaction-observability.md` 与新规则对齐；新增 `knowledge/traceability.md` 并登记到知识索引。
+- 新增 `security-audit` 规则（`AUD-01` 至 `AUD-08`）：按 `quality.security_level` 扩展审计范围、拒绝与成功事件记录、独立防篡改存储、定期权限复核、可执行安全检查、高风险变更安全审查、密钥生命周期审计与审计失败可见。
+- 新增 `knowledge/security-audit.md` 并登记到知识索引；将 `security-audit.md` 接入 `build`、`review`、`ship`、`operate`；审查优先级清单新增安全审计，发布前置检查新增高风险变更审查。
+- 新增 `.agent/rule-constraints.md` 文档种子，作为程序化规则约束与纯文本例外的结构化登记；`ENG-09` 升级至版本 4，同步更新 `evolve`、`verify`、`bootstrap`、`loading` 与 `init`/`build`/`learn`/`review`/`steward` 的维护与校验要求。
+- 扩展 `scripts/verify-instantiation.sh`：校验约束存在性与质量门接线、纯文本例外字段、未来复核日期、未关闭待办链接与两表重叠，并加入 golden 与负例夹具；扩展 `scripts/verify-seeds.sh` 校验登记模板与 `verify` 中的可执行脚本入口。
+- 两个 README 的版本徽章与 `SEEDS_VERSION` 同步。
+
 ## 1.10.0 - 2026-12-23
 
 - 新增 `ENG-09`：项目开发过程中确立的规则与约定必须绑定程序化限制（lint 规则、类型约束、断言、钩子或 CI 命令）并接入质量门；纯文本规则须记录理由、责任人、`review_by` 与待办项。
@@ -53,6 +77,7 @@
 
 - 新增 `UIX-06`：中文文案与英文、英文标点、数字之间保留一个半角空格，全角中文标点两侧不加空格。
 - 扩充 `DOC-13`，补充英文标点空格要求与直接相连的反例。
+- 新增 `SEC-05`（外部工具声明允许的操作，而不是默认全量访问）与 `SEC-06`（扫描构建产物与配置中的机器凭据，随后恢复）。
 - 两个 README 的版本徽章与 `SEEDS_VERSION` 同步。
 
 ## 1.6.0 - 2026-11-23

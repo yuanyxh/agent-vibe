@@ -2,7 +2,7 @@
 
 [![种子校验](https://github.com/yuanyxh/agent-vibe/actions/workflows/seed-check.yml/badge.svg?branch=main)](https://github.com/yuanyxh/agent-vibe/actions/workflows/seed-check.yml)
 [![许可证: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![种子版本](https://img.shields.io/badge/seeds-1.10.0-informational)](SEEDS_VERSION)
+[![种子版本](https://img.shields.io/badge/seeds-1.12.0-informational)](SEEDS_VERSION)
 
 [English](README.md) | 中文
 
@@ -24,12 +24,12 @@ agent-vibe 把顺序倒过来：先画像，再种子，最后才是项目。项
 
 | 区域 | 作用 |
 | --- | --- |
-| `seeds/zh/` | 抽象种子：原则、能力、规则、技能、问题树与结构要求，全部与具体技术、平台无关。 |
+| `seeds/en/` | 抽象种子：原则、能力、规则、技能、问题树与结构要求，全部与具体技术、平台无关。 |
 | `seeds/zh/` | 同一批种子的中文镜像；生成时以 `seeds/en/` 为准。 |
 | `seeds/zh/capabilities/` | 能力定义：要保证什么、何时触发、要问什么、要查什么、如何验证。具体产物在上下文确定后生成。 |
 | `seeds/zh/domains/` | 领域定义规范与高频参考领域。领域是开放集合：命中参考定义则复用，未命中时按上下文生成。 |
 | `seeds/zh/knowledge/` | 通用架构知识包：鉴权、权限、缓存、队列、文件、通知、一致性、时区、导入导出、PDF、更新、配置、测试、组件、部署、可观测性、系统定义。按主题加载，不整册注入。 |
-| `protocols/zh/` | 生长、提炼、校验、演进、升级、加载、研究、环境探测、记忆与计划协议。规则带生命周期与加载方式。 |
+| `protocols/zh/` | 生长、提炼、校验、演进、升级、加载、研究、环境探测、记忆、计划、维护与方法论刷新协议。规则带生命周期与加载方式。 |
 | `adapters/zh/` | 平台映射：把种子写到 Claude Code、Cursor、Codex 或通用 `AGENTS.md` 的约定位置。 |
 | `packs/` | 可选技术包。核心仓库不内置；需要固定某技术栈时自行添加。 |
 | `examples/zh/` | 完整示例与领域示例，不被 `init` 读取。 |
@@ -52,6 +52,7 @@ agent-vibe/
 ├── CAPABILITIES.md / CAPABILITIES.zh.md
 ├── AGENTS.md / AGENTS.zh.md
 ├── CHANGELOG.md / CHANGELOG.zh.md
+├── UPSTREAM_SOURCES.md / UPSTREAM_SOURCES.zh.md
 ├── CONTRIBUTING.md / CONTRIBUTING.zh.md
 ├── SECURITY.md / SECURITY.zh.md
 ├── LICENSE
@@ -92,6 +93,7 @@ agent-vibe/
     ├── profile.yaml            # 项目画像，含 seed_version
     ├── environment.md          # 工具链、可脚本化驱动与反馈回路
     ├── research.md             # 最佳实践研究简报
+    ├── upstream-sources.md     # 已跟踪的官方来源与复核频率
     ├── agent-health.md         # agent 环境体检报告
     ├── sandbox.md              # 隔离方案与证据
     ├── .maintenance-state      # 维护节流状态
@@ -124,7 +126,9 @@ agent-vibe/
 
 ## 种子版本
 
-- 种子仓库版本见 `SEEDS_VERSION`，变更记录见 `CHANGELOG.zh.md`；生成项目在 `.agent/profile.yaml` 记录 `seed_version`，按 `protocols/zh/upgrade-seeds.md` 升级。
+- 种子仓库版本见 `SEEDS_VERSION`，变更记录见 `CHANGELOG.zh.md`。
+- 生成项目在 `.agent/profile.yaml` 记录 `seed_version`，按 `protocols/zh/upgrade-seeds.md` 升级。
+- 种子方法按 `UPSTREAM_SOURCES.zh.md` 定期复核；`scripts/verify-seeds.sh --strict` 报告复核窗口与来源过期告警，`--check-links` 检查已声明 URL。
 - 外部规则库只作人工补充来源，不自动同步；导入内容先去掉项目细节，再按种子格式重写。
 
 ## 贡献

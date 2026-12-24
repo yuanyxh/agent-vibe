@@ -11,6 +11,7 @@ Keep the agent environment healthy and make learning happen without relying on t
 | Behavior conflict | The agent ignores rules, invokes the wrong skill, or contradicts memory |
 | Asset change | Before adding, removing, or restructuring a rule, skill, prompt, hook, or MCP server |
 | Schedule | The configured cadence is reached |
+| Source check due | A row in `.agent/upstream-sources.md` or `agent.research_review_days` is due |
 | User request | The user asks for a check, retrospective, or cleanup |
 
 ## Mechanism Classes
@@ -65,7 +66,7 @@ pending: learn | steward | sandbox
 ## Steward Trigger
 
 - Run when the report is stale, behavior conflicts with assets, or an asset change is planned.
-- Inspect prompts, rules, skills, memory, hooks, MCP, subagents, commands, plugins, and environment.
+- Inspect prompts, rules, skills, memory, hooks, MCP, subagents, commands, plugins, environment, and research freshness.
 - Do not inspect business code health; hand that to `learn` or `review`.
 
 ## Sandbox Trigger

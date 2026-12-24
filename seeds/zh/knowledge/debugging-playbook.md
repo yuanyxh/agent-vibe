@@ -4,10 +4,10 @@ kind: knowledge
 summary: 按平台与症状分类的缺陷类型清单（含 UI/UX 显示与交互问题），及每种缺陷的最小排查手段与判定依据
 applies_when: { project.type: any }
 triggers: [排查缺陷, 选择调试工具, 性能分析, 内存问题, 死锁卡死, 界面显示异常, 交互失效]
-sources: [Xcode Instruments 文档, Linux perf 文档, Go pprof 文档, Chrome DevTools 文档, 用户实战复盘 2026-10-29]
-version: 1
-updated: 2026-10-29
-review_by: 2027-01-29
+sources: [Xcode Instruments 文档, Linux perf 文档, Go pprof 文档, Chrome DevTools 文档, 用户实战复盘 2026-10-29, 规则种子 DBG-01 至 DBG-05 与 OBS-01 至 OBS-06]
+version: 2
+updated: 2026-12-24
+review_by: 2027-03-24
 status: active
 load: on-demand
 ---
@@ -30,7 +30,7 @@ load: on-demand
 
 证据分三级，汇报时必须标注级别（见规则 TST-07）：L1 存在性、L2 行为、L3 端到端。
 
-排查漏斗固定为六步：复现 → 观测 → 缩小 → 根因 → 修复 → 回归。任何一步缺证据都退回上一步，不进入下一步。
+排查漏斗固定为六步：复现 → 观测 → 缩小 → 根因 → 修复 → 回归。任何一步缺证据都退回上一步，不进入下一步。可复现入口、捕获的失败上下文与可回放证据见 DBG-01、DBG-02 与 DBG-04。
 
 ## 通用手段
 
@@ -354,3 +354,7 @@ adb shell am dumpheap <package> /data/local/tmp/heap.hprof
 | 元素点不到 | 命中测试 + 层级 dump | UI |
 | 文案截断或溢出 | 伪本地化 + 截图对比 | UI |
 | 暗色模式看不清 | 对比度检查 + 主题矩阵 | UI |
+
+## 边界
+
+规则见 `debuggability.md`（DBG-01 至 DBG-05）、`observability.md`（OBS-01 至 OBS-06）与 `traceability.md`（TRC-01 至 TRC-06）；开发期交互观测见 `interaction-observability.md`；证据分级见 TST-07。

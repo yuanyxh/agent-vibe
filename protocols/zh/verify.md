@@ -4,7 +4,7 @@
 
 ## 种子仓库自检
 
-改动 `seeds/zh/`、`protocols/zh/` 或 `adapters/zh/` 后执行 `scripts/check-format.sh`、`scripts/verify-seeds.sh --strict` 与 `scripts/test-fixtures.sh`。失败项先修复；`--strict` 将警告视为失败。
+改动 `seeds/zh/`、`protocols/zh/` 或 `adapters/zh/` 后执行 `scripts/check-format.sh`、`scripts/verify-seeds.sh --strict` 与 `scripts/test-fixtures.sh`。失败项先修复；`--strict` 将警告视为失败，并在 `review_by` 或来源登记进入 14 天窗口时告警；`--check-links` 检查 `sources` 中声明的 URL。
 
 `scripts/verify-instantiation.sh <项目路径>` 校验一次真实生成的基座；`tests/fixtures/` 是回归样例，种子改动不得让样例退化。
 
@@ -32,9 +32,13 @@
 | 依赖已锁定 | 存在依赖时声明 `stack.lockfile` 且文件存在；`verify.install` 能按锁定文件可复现安装 |
 | 依赖已审计 | 声明并执行 `verify.audit`，或在记录原因后填 `none`；高危项有修复或接受记录 |
 | 升级扫描可追溯 | 声明 `verify.outdated`；`.agent/upgrades.md` 记录当前与最新版本、变更类型、推荐、理由与扫描日期 |
+| 规则约束已登记 | 每条已确立规则出现在 `.agent/rule-constraints.md`，有存在且在声明的质量门中运行的约束，或有合法的纯文本例外（理由、责任人、未来 `review_by`、未关闭待办）；同一规则不得同时出现在两张表 |
+| 约束检查自动化 | `scripts/verify-instantiation.sh` 校验约束存在性、质量门接线、例外过期、待办链接与两表重叠；夹具覆盖两类失败 |
 | 提交合规 | 已提交记录符合提交规范；未提交时说明原因与待授权动作 |
 | 外部事实可追溯 | 版本号、平台支持范围、工具用法有来源与查询时间 |
 | 研究可追溯 | `.agent/research.md` 存在；每条结论有来源、版本与查询日期；拒绝项有理由 |
+| 研究时效 | `.agent/research.md` 的查询日期机器可读，且在 `agent.research_review_days`（默认 90 天）内 |
+| 上游来源已跟踪 | `.agent/upstream-sources.md` 存在；每行有检查频率与未过期的 `上次核对`；到期条目不会被静默跳过 |
 | 实践已采纳 | 影响基座的结论已进入生成物，或已在决策日志登记 |
 | Agent 资产已盘点 | 研究简报含盘点结论；采纳、改造与忽略均有理由；未复制来源不明内容 |
 | 能力覆盖 | 每项声明能力的生成项或未生成原因已登记，无静默跳过 |

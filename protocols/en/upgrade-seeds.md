@@ -14,6 +14,7 @@ Generated projects are upgraded incrementally by seed version, not re-initialize
 - Output the upgrade checklist (added, modified, deprecated, conflicting) and wait for user confirmation; do not write without confirmation.
 - When upgrading from a version below 1.6.0, check whether `.agent/environment.md` has a feedback loop section; when missing, output the content to add and its location, but do not rewrite the user's file.
 - When upgrading from a version below 1.8.0: read legacy `agent.platform` as a one-element `agent.platforms` list; move skill bodies from platform directories to canonical `.agent/skills/<name>/SKILL.md` and replace platform skill files with thin entries pointing to canonical; move path rule bodies from platform rule files to `.agent/rules/<name>.md` and leave thin scope entries; record migration and conflicts in `.agent/decisions.md`.
+- When upgrading from a version below 1.12.0: add `agent.research_review_days` with its default of 90 days; generate `.agent/upstream-sources.md` from the seed template and register existing research sources; add a machine-readable query date to `.agent/research.md` without rewriting existing conclusions.
 
 ## Classification
 

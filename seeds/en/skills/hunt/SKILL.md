@@ -19,7 +19,7 @@ Find the smallest cause that explains the symptom instead of making the error di
 
 ## Reading rules
 
-Before executing, read `.agent/rules/testing.md` and the path rules of the involved modules; skip and state if a file does not exist.
+Before executing, read `.agent/rules/testing.md` and `debuggability.md`, plus the path rules of the involved modules; skip and state if a file does not exist.
 
 ## Steps
 

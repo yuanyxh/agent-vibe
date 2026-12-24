@@ -85,6 +85,7 @@ init maintains only one profile. Questioning, growth, and verification all use i
 | `agent.maintenance_stale_days` | No | 7 | Days before the health report is considered stale |
 | `agent.isolation_level` | No | auto | auto / container / process / virtual-machine / none |
 | `agent.isolation_egress` | No | deny | deny / allowlist / open |
+| `agent.research_review_days` | No | 90 | Days before research conclusions must be re-verified |
 
 ## Question order
 
@@ -99,7 +100,7 @@ Each round asks at most four questions, only about missing fields whose prerequi
 7. **Collaboration**: Ask about review method and changelog requirements only when `team != solo`.
 8. **Environment**: Editor and toolchain preferences, target platforms and versions, hard constraints. Do not press for items the user did not mention; register them as pending growth.
 9. **Governance and supply chain**: Openness, license, security reporting method. For production or public projects, ask about dependency update and scanning requirements.
-10. **Agent**: Platforms, rule scope, maintenance cadence and mode, isolation level and egress policy. Ask for the platform list and recommend including `generic` when the team uses mixed Agent tools or `team != solo`.
+10. **Agent**: Platforms, rule scope, maintenance cadence and mode, isolation level and egress policy, research review period. Ask for the platform list and recommend including `generic` when the team uses mixed Agent tools or `team != solo`.
 11. **Seed version**: Do not ask; during generation, take `SEEDS_VERSION` from the seed repository and write it to `seed_version`.
 
 ## Inference rules

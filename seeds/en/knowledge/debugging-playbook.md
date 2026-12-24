@@ -4,10 +4,10 @@ kind: knowledge
 summary: A defect-type checklist organized by platform and symptom (including UI/UX display and interaction issues), with the minimum investigation techniques and judgment criteria for each defect type
 applies_when: { project.type: any }
 triggers: [investigating defects, choosing debugging tools, performance analysis, memory issues, deadlocks and hangs, UI display anomalies, interaction failures]
-sources: [Xcode Instruments documentation, Linux perf documentation, Go pprof documentation, Chrome DevTools documentation, user hands-on postmortem 2026-10-29]
-version: 1
-updated: 2026-10-29
-review_by: 2027-01-29
+sources: [Xcode Instruments documentation, Linux perf documentation, Go pprof documentation, Chrome DevTools documentation, user hands-on postmortem 2026-10-29, rule seeds DBG-01 to DBG-05 and OBS-01 to OBS-06]
+version: 2
+updated: 2026-12-24
+review_by: 2027-03-24
 status: active
 load: on-demand
 ---
@@ -30,7 +30,7 @@ Classify defects into five categories first; tool choice follows the category, n
 
 Evidence has three levels, and the level must be stated when reporting (see rule TST-07): L1 existence, L2 behavior, L3 end-to-end.
 
-The investigation funnel is fixed at six steps: reproduce → observe → narrow → root cause → fix → regression. If any step lacks evidence, return to the previous step; do not proceed.
+The investigation funnel is fixed at six steps: reproduce → observe → narrow → root cause → fix → regression. If any step lacks evidence, return to the previous step; do not proceed. Reproducible entry, captured failure context, and replayable evidence follow DBG-01, DBG-02, and DBG-04.
 
 ## Common Techniques
 
@@ -354,3 +354,7 @@ In the fix phase, change only code related to the root cause and preserve existi
 | Elements unclickable | Hit testing + layer dump | UI |
 | Copy truncated or overflowing | Pseudo-localization + screenshot comparison | UI |
 | Unreadable in dark mode | Contrast checks + theme matrix | UI |
+
+## Boundaries
+
+Rules are in `debuggability.md` (DBG-01 to DBG-05), `observability.md` (OBS-01 to OBS-06), and `traceability.md` (TRC-01 to TRC-06); development interaction observation is in `interaction-observability.md`; evidence levels are in TST-07.

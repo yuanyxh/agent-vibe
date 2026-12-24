@@ -19,7 +19,7 @@ verify: 复现步骤、根因证据、回归测试三者齐备
 
 ## 规则读取
 
-执行前读取 `.agent/rules/testing.md`，以及涉及模块的路径规则；文件不存在时跳过并说明。
+执行前读取 `.agent/rules/testing.md`、`debuggability.md`，以及涉及模块的路径规则；文件不存在时跳过并说明。
 
 ## 步骤
 

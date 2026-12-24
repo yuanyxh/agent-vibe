@@ -35,7 +35,7 @@ Turn a one-sentence idea into a developable project, and let any later agent ent
 - The isolation decision is recorded: `.agent/sandbox.md` when isolation is generated, otherwise the reason in `.agent/status.md`.
 - Rules and skills have one canonical copy under `.agent/`; each platform configured in `agent.platforms` (legacy `agent.platform` read as a one-element list) has a thin entry pointing to the canonical file, and all files are non-empty.
 - The startup contract exists and contains resident constraints, loading strategy, skill index, and work loop.
-- `.agent/research.md` exists and is non-empty; external facts have sources, versions, and query dates.
+- `.agent/research.md` exists and is non-empty; external facts have sources, versions, and query dates; the query date is within `agent.research_review_days`; `.agent/upstream-sources.md` exists and is non-empty.
 - The agent asset inventory has conclusions, and adoption, adaptation, and rejection all have reasons.
 - The project skeleton and engineering configuration are executable.
 - The user has confirmed the base.
@@ -68,7 +68,7 @@ Ask in rounds per `seeds/en/questions/project-profile.md`. Rules:
 - Cover the minimum required questions for the domain per `seeds/en/questions/domain-questions.md`; do not proceed to generation until covered.
 - Handle answers per REQ-01 to REQ-04: record examples separately from goals, ask follow-up questions based on the questions themselves beyond the checklist, and list non-goals when confirming scope.
 - After generating the domain definition, merge its `questions` into the questioning queue and confirm them one by one.
-- Ask maintenance cadence and mode, isolation level, and egress policy only when the profile lacks them; use the defaults in `seeds/en/questions/project-profile.md`.
+- Ask maintenance cadence and mode, isolation level, egress policy, and research review period only when the profile lacks them; use the defaults in `seeds/en/questions/project-profile.md`.
 
 ### 3. Research and alignment
 
@@ -110,7 +110,7 @@ Execute per `protocols/en/bootstrap.md` and `protocols/en/grow.md`. init stops a
 First write the research conclusions from step 3 into `.agent/research.md`, then perform the following steps.
 
 1. Create the directory at the target path; the target path must not be the seed repository.
-2. `.agent/profile.yaml` (including `seed_version`), `status.md`, `backlog.md`, `upgrades.md`, `decisions.md`, `lessons.md`, `agent-health.md`, `.maintenance-state`, `memory/README.md`, and `memory/INDEX.md`; `.agent/plans/_template.md` is the plan template and task plans are created from it on demand. Probe `stack.lockfile` and derive `verify.outdated` and `verify.audit`; write the initial scan into `upgrades.md`, or record `none` with a reason.
+2. `.agent/profile.yaml` (including `seed_version`), `status.md`, `backlog.md`, `upgrades.md`, `rule-constraints.md`, `upstream-sources.md`, `decisions.md`, `lessons.md`, `agent-health.md`, `.maintenance-state`, `memory/README.md`, and `memory/INDEX.md`; `.agent/plans/_template.md` is the plan template and task plans are created from it on demand. Probe `stack.lockfile` and derive `verify.outdated` and `verify.audit`; write the initial scan into `upgrades.md`, or record `none` with a reason.
 3. Run the environment probe from `protocols/en/environment.md` and write `.agent/environment.md`; it must state the scriptable driving method and a `## Feedback loop` section (startup and reload command, drive entry, observation and evidence means, log paths, script paths), then actually run the loop once and record the result or the degradation reason. Also probe isolation primitives; when `capability/isolated-environment` triggers, write the plan to `.agent/sandbox.md` without creating the environment, otherwise record the reason in `status.md`.
 4. Project skeleton: prefer a matching technology pack in `packs/en/`; when none matches, generate on the spot per the structural requirements in `seeds/scaffolds/README.md`, and mark "no technology pack used" in the report.
 5. Version control: detect the default branch and record it as `delivery.trunk_branch`; initialize the repository per the profile, generate ignore rules covering build artifacts, dependencies, local configuration, and verification data; the first commit requires user authorization.
@@ -129,6 +129,7 @@ Run the checks in `protocols/en/verify.md` and `protocols/en/bootstrap.md`:
 - Profile, domains, environment, agent health, memory, research, rules, skills, and contract all exist and are non-empty.
 - Maintenance mode is backed by a real mechanism or explicitly marked degraded; the isolation decision is recorded.
 - Research conclusions have sources, versions, and query dates, and adopted items map to generated artifacts.
+- The research query date is within `agent.research_review_days`, and upstream source rows are current.
 - The agent asset inventory conclusion exists, and no content of unknown origin was copied.
 - Engineering commands are executable.
 - Rules contain no seed metadata, and skills contain only platform fields; canonical `.agent/skills` exists and every platform entry points to an existing canonical rule or skill.

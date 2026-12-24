@@ -2,7 +2,7 @@
 
 [![Seed checks](https://github.com/yuanyxh/agent-vibe/actions/workflows/seed-check.yml/badge.svg?branch=main)](https://github.com/yuanyxh/agent-vibe/actions/workflows/seed-check.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Seed version](https://img.shields.io/badge/seeds-1.10.0-informational)](SEEDS_VERSION)
+[![Seed version](https://img.shields.io/badge/seeds-1.12.0-informational)](SEEDS_VERSION)
 
 English | [中文](README.zh.md)
 
@@ -29,7 +29,7 @@ agent-vibe flips the order: profile first, seeds second, project last. The proje
 | `seeds/en/capabilities/` | Capability definitions: what must be guaranteed, when to trigger, what to ask, what to research, and how to verify. Concrete outputs are generated after the context is known. |
 | `seeds/en/domains/` | Domain definition schema and high-frequency reference domains. Domains are an open set: reuse a reference when it matches, otherwise generate one from context. |
 | `seeds/en/knowledge/` | General architecture knowledge packs: authentication, authorization, caching, queues, files, notifications, consistency, time zones, import/export, PDF, updates, configuration, testing, components, deployment, observability, and system definition. Load by topic, never wholesale. |
-| `protocols/en/` | Protocols for growth, distillation, verification, evolution, upgrades, loading, research, environment discovery, memory, and planning. Rules carry a lifecycle and a loading mechanism. |
+| `protocols/en/` | Protocols for growth, distillation, verification, evolution, upgrades, loading, research, environment discovery, memory, planning, maintenance, and methodology refresh. Rules carry a lifecycle and a loading mechanism. |
 | `adapters/en/` | Platform mappings: where seeds land for Claude Code, Cursor, Codex, or a generic `AGENTS.md`. |
 | `packs/` | Optional technology packs. The core repository ships none; add your own when a project needs a fixed stack. |
 | `examples/en/` | Complete walkthroughs and domain examples. Not read by `init`. |
@@ -52,6 +52,7 @@ agent-vibe/
 ├── CAPABILITIES.md / CAPABILITIES.zh.md
 ├── AGENTS.md / AGENTS.zh.md
 ├── CHANGELOG.md / CHANGELOG.zh.md
+├── UPSTREAM_SOURCES.md / UPSTREAM_SOURCES.zh.md
 ├── CONTRIBUTING.md / CONTRIBUTING.zh.md
 ├── SECURITY.md / SECURITY.zh.md
 ├── LICENSE
@@ -92,6 +93,7 @@ The example below uses Claude Code. Other platforms are described under `adapter
     ├── profile.yaml                    # project profile, including seed_version
     ├── environment.md                  # toolchain, scriptable drive, and feedback loop
     ├── research.md                     # best-practice research brief
+    ├── upstream-sources.md             # tracked official sources and review cadence
     ├── agent-health.md                 # agent environment health report
     ├── sandbox.md                      # isolation plan and evidence
     ├── .maintenance-state              # maintenance throttle state
@@ -125,6 +127,7 @@ Only `CLAUDE.md` is always loaded. Everything else enters context by path, by sk
 ## Seed versioning
 
 - The seed repository version is in `SEEDS_VERSION`; changes are recorded in `CHANGELOG.md`.
+- Seed methodology is re-verified against `UPSTREAM_SOURCES.md`; `scripts/verify-seeds.sh --strict` reports review-window and source-expiry warnings, and `--check-links` checks declared URLs.
 - Generated projects record `seed_version` in `.agent/profile.yaml` and upgrade via `protocols/en/upgrade-seeds.md`.
 - External rule libraries are a manual source of inspiration only. Nothing is synchronized automatically; imported material is stripped of project details and rewritten in seed format.
 

@@ -51,3 +51,4 @@ verify:
 
 - 新知识包先进入项目，重复验证后再按 `protocols/zh/distill.md` 抽象。
 - 过期或与当前标准冲突的条目标记复核，不静默保留。
+- 核对 `sources` 与 `review_by`；到期或上游标准变更时按 `protocols/zh/methodology-refresh.md` 复核并更新版本。

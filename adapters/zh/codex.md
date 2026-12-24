@@ -50,7 +50,6 @@ description: 何时触发，包含用户可能的说法
 
 - `.agents/skills/` 不可用时退回 `.agent/skills/`，并在契约中标记 `degraded`。
 - 修改 `.agent/` 权威内容后重新生成 `.agents/skills/` 与路径入口，不得手改生成入口。
-- 修改 `.agent/` 权威内容后重新生成 `.agents/skills/` 与路径入口，不得手改生成入口。
 - 没有原生机制的内容必须写明读取动作，不得写成“自动加载”。
 - `AGENTS.zh.md` ≤ 200 行，核心内联 ≤ 60 行，单个按需规则 ≤ 120 行；核心块用 `<!-- core:start -->` 与 `<!-- core:end -->` 包裹。
 

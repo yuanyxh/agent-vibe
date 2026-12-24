@@ -2,6 +2,30 @@
 
 The seed repository is versioned by `SEEDS_VERSION` using semantic versioning. Generated projects record `seed_version` in `.agent/profile.yaml` and upgrade per `protocols/en/upgrade-seeds.md`.
 
+## 1.12.0 - 2026-12-24
+
+- Add `protocols/{en,zh}/methodology-refresh.md` to define periodic re-verification of external standards behind seed rules, capabilities, knowledge packs, and project research conclusions.
+- Add `UPSTREAM_SOURCES.md` and `UPSTREAM_SOURCES.zh.md` as the seed repository watchlist, and the `seeds/{en,zh}/docs/upstream-sources.md` doc seed for generated projects.
+- Add `agent.research_review_days` to the project profile (default 90 days) and wire the registry and research freshness into `init`, `bootstrap`, `loading`, `maintenance`, `steward`, `evolve`, `verify`, `upgrade-seeds`, `capabilities/best-practices`, and `capabilities/knowledge`.
+- Extend `scripts/verify-seeds.sh`: require non-empty `sources` for knowledge packs, warn when `review_by` or a watchlist row enters the 14-day window, validate watchlist rows, and add optional `--check-links` URL reachability checks.
+- Extend `scripts/verify-instantiation.sh`: check `.agent/research.md` query dates against `agent.research_review_days` and validate `.agent/upstream-sources.md` cadence and last checked dates; add stale-research and stale-source fixtures.
+- Fix duplicated `seeds/zh/` entries in `AGENTS.zh.md` and `README.zh.md`.
+- Sync the seed version badges in both READMEs with `SEEDS_VERSION`.
+
+## 1.11.0 - 2026-12-24
+
+- Add the `debuggability` rule (`DBG-01` to `DBG-05`): reproducible entries, failure context, per-environment diagnostic switches, replayable evidence, and maintainable diagnostics.
+- Add the `traceability` rule (`TRC-01` to `TRC-06`): audit records for state changes, end-to-end reconstruction, change lineage, preserved decision records, evidence retention and integrity, and trace data privacy.
+- Upgrade the `observability` rule to version 2: apply to every project type, cover background and scheduled tasks, add structured signals (`OBS-05`) and failure-path signals (`OBS-06`), and make alerts and cost rules conditional on existence.
+- Wire `observability`, `debuggability`, and `traceability` into `build`, `review`, `hunt`, `operate`, and `ship` rule loading; add observability, debuggability, and traceability to the review priority checklist.
+- Tighten rule boundaries: `OBS-01` owns correlation identifier creation and propagation, `DBG-02` keeps error context and cites it, and `TRC-02` owns reconstruction; clarify the `OBS-04`/`TRC-06` and `OBS-06`/`DBG-02` boundaries; add cross-references to `TST-02`, `TST-07`, `VCS-06`, `VCS-02`, `DPL-04`, `DOC-04`, `DEC-01`, and `DEC-03`; unify `grow: on-init` and `requires: []` across the three concern rules.
+- Update `knowledge/observability.md`, `debugging-playbook.md`, and `interaction-observability.md` to align with the new rules; add `knowledge/traceability.md` and register it in the knowledge index.
+- Add the `security-audit` rule (`AUD-01` to `AUD-08`): scope scaled by `quality.security_level`, denied and successful event records, separated tamper-evident storage, periodic access review, executable security checks, security review for high-risk changes, secret lifecycle audit, and visible audit failure.
+- Add `knowledge/security-audit.md` and register it in the knowledge index; wire `security-audit.md` into `build`, `review`, `ship`, and `operate`; add security audit to the review priority checklist and high-risk change review to ship pre-checks.
+- Add the `.agent/rule-constraints.md` doc seed as the structured registry for programmatic rule constraints and text-only exceptions; update `ENG-09` to version 4, `evolve`, `verify`, `bootstrap`, `loading`, and `init`/`build`/`learn`/`review`/`steward` to maintain and check it.
+- Extend `scripts/verify-instantiation.sh` to validate constraint existence and quality-gate wiring, text-only exception fields, future review dates, open backlog links, and two-table overlap, with golden and negative fixtures; extend `scripts/verify-seeds.sh` to check the registry template and executable `verify` script entries.
+- Sync the seed version badges in both READMEs with `SEEDS_VERSION`.
+
 ## 1.10.0 - 2026-12-23
 
 - Add `ENG-09`: rules and agreements established during project development must be paired with programmatic constraints (lint rules, type constraints, assertions, hooks, or CI commands) wired into the quality gate; text-only rules require a recorded reason, owner, `review_by`, and a backlog item.

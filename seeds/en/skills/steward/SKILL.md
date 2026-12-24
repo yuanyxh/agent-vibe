@@ -26,7 +26,7 @@ Find and reduce rot in the agent's own environment, without touching business co
 
 ## Before executing
 
-Read the contract and `.agent/agent-health.md`; if either is missing, state the gap and create only the report baseline. Read `.agent/profile.yaml` for cadence, stale threshold, and maintenance mode.
+Read the contract and `.agent/agent-health.md`; if either is missing, state the gap and create only the report baseline. Read `.agent/profile.yaml` for cadence, stale threshold, and maintenance mode. Read `.agent/research.md` and `.agent/upstream-sources.md` when checking research freshness.
 
 ## Steps
 
@@ -53,7 +53,8 @@ Read the contract and `.agent/agent-health.md`; if either is missing, state the 
 | MCP health | Servers declared, credentials referenced without values, unused servers |
 | Skill trigger risk | Description length, overlapping triggers, names absent from the index |
 | Stale environment | Environment record older than the last toolchain change |
-| Rule enforcement | Established rules map to executable constraints or registered text-only exceptions; exceptions are not expired |
+| Rule enforcement | `.agent/rule-constraints.md` maps established rules to executable constraints wired into a quality gate or registered text-only exceptions; exceptions are not expired and reference open backlog items |
+| Research freshness | `.agent/research.md` query date within `agent.research_review_days`; `.agent/upstream-sources.md` rows current |
 
 ## Severity
 

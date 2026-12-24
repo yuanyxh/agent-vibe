@@ -3,9 +3,9 @@ id: knowledge/index
 kind: index
 summary: 通用架构知识包索引
 load: on-demand
-version: 1
-updated: 2026-10-23
-review_by: 2027-01-23
+version: 3
+updated: 2026-12-24
+review_by: 2027-03-24
 status: active
 ---
 
@@ -32,6 +32,8 @@ status: active
 | 组件与主题 | `component-design.md` | 界面复用、设计系统 | 组件膨胀或风格不一致 |
 | 部署自动化 | `deployment.md` | 构建、发布、回滚 | 进入持续交付 |
 | 异常与轨迹 | `observability.md` | 崩溃、错误上报、用户轨迹 | 线上问题难以定位 |
+| 审计轨迹与溯源 | `traceability.md` | 状态变更、审计记录、证据留存、变更链路 | 设计可追溯性、审计或溯源 |
+| 安全审计 | `security-audit.md` | 认证与权限事件、审计存储、权限复核、安全检查 | 设计安全审计或处理敏感操作 |
 | 系统定义与标准化 | `system-definition.md` | 项目启动、术语、边界 | 新项目或多人协作 |
 | 缺陷类型与调试手段 | `debugging-playbook.md` | 卡顿、内存、卡死、慢查询、UI 显示与交互 | 选择调试工具或定位根因 |
 | 交互观测 | `interaction-observability.md` | 视觉、终端与协议交互的证据 | 开发交互或定位交互缺陷 |

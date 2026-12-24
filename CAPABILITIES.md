@@ -21,7 +21,7 @@ Rules and capabilities are constraints. Skills are actions. Knowledge is referen
 | Project init | "Build an X from scratch" | Interview you round by round, confirm the profile, generate the engineering baseline, and stop | Target project, `.agent/`, `.claude/`, startup contract; feature work continues in the target project with `build` |
 | Environment discovery | "I changed computers" or "it will not run" | Probe tool versions and propose alternatives or blockers | `.agent/environment.md` |
 | Domain definition | "Build a 3D / marketing / backend project" | Reuse a reference from `seeds/en/domains/` when it matches, otherwise generate core questions and a coverage table | `.agent/domains/<name>.md` |
-| Best-practice research | "What is the stable way to do this today?" | Check official versions, deprecations, and recommended combinations; record accepted and rejected options with reasons | `.agent/research.md` |
+| Best-practice research | "What is the stable way to do this today?" | Check official versions, deprecations, and recommended combinations; record accepted and rejected options with reasons | `.agent/research.md`, `.agent/upstream-sources.md` |
 | Agent asset inventory | "Is there an existing skill or rule?" or "will this conflict?" | Inventory project, user, and plugin assets; assess provenance, licenses, and conflicts | Inventory conclusions in the research brief |
 | Knowledge packs | "How is authorization usually done?" | Read the matching topic and give patterns, tradeoffs, and verification | A proposal, never a wholesale dump |
 | Memory | "What was that decision last time?" | Read status, decisions, lessons, and long-term memory | Restored context without relying on conversation history |
@@ -65,6 +65,7 @@ Rules and capabilities are constraints. Skills are actions. Knowledge is referen
 | Supply chain | "This is a production project" or "we need vulnerability scanning" | Locking, update policy, audit, and SBOM | Configuration and reports |
 | Documentation | "We need a handoff" or "newcomers cannot follow this" | Separate human and agent documents, with one authoritative source for shared facts | Documentation people and agents can act on |
 | Rule evolution | "This rule is outdated" | Review, bump the version, and supersede or deprecate | Version and replacement relationships |
+| Methodology refresh | "This guidance may be outdated" | Re-check official sources, update dates or rules, and record the change | Updated seeds, `CHANGELOG.md`, or a refresh backlog item |
 
 ## 5. How capabilities are loaded
 
@@ -119,4 +120,5 @@ Do not generate it and do not load it. When the profile has no matching need, th
 | How to define a domain | `seeds/en/domains/_schema.md` |
 | Generation and verification flow | `protocols/en/` |
 | Seed version and upgrades | `SEEDS_VERSION`, `CHANGELOG.md`, `protocols/en/upgrade-seeds.md` |
+| Seed methodology sources | `UPSTREAM_SOURCES.md` |
 | Platform landing points | `adapters/en/` |

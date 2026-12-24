@@ -14,6 +14,7 @@
 - 输出升级清单（新增、修改、废弃、冲突）并等待用户确认；未确认不得写入。
 - 从低于 1.6.0 的版本升级时，检查 `.agent/environment.md` 是否含反馈回路段；缺失则输出待补内容与位置，不改写用户文件。
 - 从低于 1.8.0 的版本升级时：旧 `agent.platform` 按单元素 `agent.platforms` 读取；把平台目录中的技能正文迁到权威 `.agent/skills/<name>/SKILL.md`，平台技能文件改为指向权威文件的薄入口；把平台路径规则正文迁到 `.agent/rules/<name>.md`，平台文件只保留薄范围入口；迁移与冲突写入 `.agent/decisions.md`。
+- 从低于 1.12.0 的版本升级时：新增 `agent.research_review_days`，默认 90 天；按种子模板生成 `.agent/upstream-sources.md` 并登记已有研究来源；为 `.agent/research.md` 补充机器可读的查询日期，不重写既有结论。
 
 ## 分类
 

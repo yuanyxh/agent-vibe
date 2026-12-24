@@ -19,7 +19,7 @@ Judge whether the system is healthy based on facts and turn anomalies and feedba
 
 ## Reading rules
 
-Before executing, read `.agent/rules/observability.md` and `deploy.md`; skip and state if a file does not exist.
+Before executing, read `.agent/rules/observability.md`, `debuggability.md`, `traceability.md`, `security-audit.md`, and `deploy.md`; skip and state if a file does not exist.
 
 ## Steps
 

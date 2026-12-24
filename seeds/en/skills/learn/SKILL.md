@@ -39,7 +39,7 @@ Run this scan when the trigger is a defect, refactor, release, review, or an exp
 2. **Scan code health**: run the three dimensions above when the trigger requires it; record `file:line`, severity, and confidence.
 3. **Determine scope**: project-specific, technology-stack related, or cross-project general.
 4. **Write into the project**: write project-specific lessons into `.agent/lessons.md` in the format of scenario, fact, decision, and scope of applicability.
-5. **Bind enforcement**: when a lesson becomes a project rule or agreement, bind at least one programmatic constraint per ENG-09; when it can only remain textual, record the reason, owner, and `review_by` in the lesson and add a backlog item to convert it.
+5. **Bind enforcement**: when a lesson becomes a project rule or agreement, register it in `.agent/rule-constraints.md` with at least one programmatic constraint per ENG-09; when it can only remain textual, register a text-only exception there with reason, owner, future `review_by`, and an open backlog item to convert it.
 6. **Propose promotion**: judge cross-project patterns per `protocols/en/distill.md`, form seed candidates, and submit them for user confirmation.
 7. **Deduplicate**: merge with existing lessons or rules that mean the same thing; do not record twice.
 
@@ -48,12 +48,12 @@ Run this scan when the trigger is a defect, refactor, release, review, or an exp
 - Every lesson traces back to one concrete event.
 - Every code health finding has evidence, severity, confidence, and a destination.
 - General candidates are not written into the seed repository without user confirmation.
-- Every new rule or agreement established from lessons has a programmatic constraint or a registered text-only exception.
+- Every new rule or agreement established from lessons is registered in `.agent/rule-constraints.md` with a programmatic constraint or a text-only exception.
 
 ## Prohibited
 
 - Recording guesses without evidence.
-- Recording a rule or agreement only as prose without a programmatic constraint or a registered exception.
+- Leaving a rule or agreement out of `.agent/rule-constraints.md`, or recording it only as prose without a programmatic constraint or a registered exception.
 - Using an anti-pattern name as a substitute for evidence.
 - Auto-refactoring or deleting code; deletions move to trash or an archive.
 - Writing project names, paths, credentials, or business data into general seeds.

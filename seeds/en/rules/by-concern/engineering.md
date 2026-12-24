@@ -1,9 +1,9 @@
 ---
 id: seed/rule/concern-engineering
 kind: rule
-version: 3
-updated: 2026-12-23
-review_by: 2027-03-23
+version: 4
+updated: 2026-12-24
+review_by: 2027-03-24
 status: active
 load: on-demand
 trigger: When configuring formatting, static analysis, type checking or local hooks
@@ -85,8 +85,8 @@ verify: Each rule has an executable command or configuration entry; established 
 
 ## ENG-09 Rules are executable constraints
 
-**Rule**: Rules and agreements established during project development must be enforceable: each one is paired with at least one programmatic constraint (lint rule, type constraint, test or architecture assertion, hook, or CI command) wired into the quality gate; when a rule can only remain textual, record its reason, owner, and `review_by`, and add a backlog item to convert it into a programmatic constraint.
+**Rule**: Rules and agreements established during project development must be enforceable and registered in `.agent/rule-constraints.md`: each one has at least one programmatic constraint (lint rule, type constraint, test or architecture assertion, hook, or CI command) with the quality gate that runs it; when a rule can only remain textual, record the reason, owner, future `review_by`, and an open backlog item to convert it into a programmatic constraint.
 
-**Prohibited**: Recording rules only in prose, prompts, or documents; enforcing them through memory or manual review alone; leaving a text-only rule without a reason, owner, or review date.
+**Prohibited**: Recording rules only in prose, prompts, or documents; enforcing them through memory or manual review alone; leaving an established rule out of `.agent/rule-constraints.md`; leaving a text-only rule without a reason, owner, or review date.
 
-**Verify**: Every established rule maps to an executable constraint or a registered text-only exception; a failing constraint fails the quality gate; text-only exceptions have an owner and a `review_by` that has not expired.
+**Verify**: Every established rule maps to an executable constraint run by its declared quality gate or a registered text-only exception in `.agent/rule-constraints.md`; a failing constraint fails the quality gate; text-only exceptions have an owner, an open backlog item, and a `review_by` that has not expired.

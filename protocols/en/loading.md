@@ -76,6 +76,8 @@ By default, none enters always-on, except the following:
 | `.agent/backlog.md` | L3 | When selecting the next task or reporting pending work |
 | `.agent/upgrades.md` | L3 | Dependency upgrade, security advisory, or release |
 | `.agent/decisions.md`, `lessons.md` | L3 | When historical rationale or retrospective is needed |
+| `.agent/rule-constraints.md` | L3 | When adding or reviewing a rule, constraint, or text-only exception |
+| `.agent/upstream-sources.md` | L3 | When re-checking research conclusions or adding a tracked source |
 | `.agent/environment.md` | L3 | On installation or build failure, or when changing environments |
 | `.agent/agent-health.md` | L3 | Maintenance is due, agent behavior conflicts with assets, or an asset change is planned |
 | `.agent/sandbox.md` | L3 | Before integration or end-to-end verification, or when tests may touch shared or production systems |

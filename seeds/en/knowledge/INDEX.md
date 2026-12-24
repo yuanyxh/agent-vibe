@@ -3,9 +3,9 @@ id: knowledge/index
 kind: index
 summary: Index of general architecture knowledge packs
 load: on-demand
-version: 1
-updated: 2026-10-23
-review_by: 2027-01-23
+version: 3
+updated: 2026-12-24
+review_by: 2027-03-24
 status: active
 ---
 
@@ -32,6 +32,8 @@ Load by task topic; take only the relevant entries per session, never inject the
 | Components and theme | `component-design.md` | UI reuse, design systems | Component bloat or inconsistent style |
 | Deployment automation | `deployment.md` | Build, release, rollback | Moving to continuous delivery |
 | Exceptions and traces | `observability.md` | Crashes, error reporting, user traces | Online issues are hard to locate |
+| Audit trail and lineage | `traceability.md` | State changes, audit records, evidence retention, change lineage | Designing traceability, audit or provenance |
+| Security audit | `security-audit.md` | Authentication and privilege events, audit storage, access review, security checks | Designing security audit or handling sensitive operations |
 | System definition and standardization | `system-definition.md` | Project kickoff, terminology, boundaries | New project or multi-person collaboration |
 | Defect types and debugging techniques | `debugging-playbook.md` | Jank, memory, hangs, slow queries, UI display and interaction | Choosing debugging tools or locating root causes |
 | Interaction observability | `interaction-observability.md` | Visual, terminal, and protocol interaction evidence | Developing an interaction or locating an interaction defect |

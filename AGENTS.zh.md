@@ -6,15 +6,16 @@
 
 - `README.zh.md`：面向使用者的入口；只写上手步骤与产物结构。
 - `CAPABILITIES.zh.md`：能力导航；只写有什么、何时用、得到什么，不复制协议细节。
-- `seeds/zh/`：与 `seeds/zh/` 对应的中文镜像。结构与语义必须与英文侧保持一致。
-- `seeds/zh/`：权威抽象内容。不得出现具体项目名、路径、账号、密钥、技术版本号；生成与校验以英文侧为准。
+- `seeds/en/`：权威抽象内容。不得出现具体项目名、路径、账号、密钥、技术版本号；生成与校验以英文侧为准。
+- `seeds/zh/`：与 `seeds/en/` 对应的中文镜像。结构与语义必须与英文侧保持一致。
 - `seeds/zh/capabilities/`：能力定义，只写触发、问题、研究项、产物类别与验证标准；不写具体产品配置。记忆能力只写协议、分层与降级，不写入任何记忆内容。计划能力只写文件边界、生命周期与偏移处理，不写入任何项目的计划内容。agent 环境与隔离验证能力只定义周期性体检与可丢弃的端到端环境，不写入任何项目的报告。交互回路能力只定义开发期的启动、驱动、观测、断言回路与降级，不写入任何项目的证据。
 - `seeds/zh/skills/`：情境动作，如 `init`、`build`、`hunt`、`review`、`learn`、`steward`、`sandbox`；只写步骤、产物与禁止项，不写平台路径。
 - `seeds/zh/domains/`：领域定义规范（`_schema.md`）与高频参考定义。领域是开放集合；未命中参考定义时现场生成，`examples/zh/domains/` 仅为写法参考。
 - `seeds/zh/knowledge/`：通用架构知识包与索引。只写问题、模式、取舍、验证与反例，不写具体项目实现；按主题加载。
-- `protocols/zh/`：生长、提炼、校验、演进、升级、加载、研究、环境探测、记忆、计划、维护协议与协议模板文档。改动协议需同步更新 `adapters/`。
+- `protocols/zh/`：生长、提炼、校验、演进、升级、加载、研究、环境探测、记忆、计划、维护、方法论刷新协议与协议模板文档。改动协议需同步更新 `adapters/`。
 - `adapters/zh/`：平台落点映射，覆盖 Claude Code、Cursor、Codex 与通用平台，只描述位置与格式转换，不承载业务内容；平台入口是指向共享 `.agent/` 权威的薄指针，不得复制规则或技能正文。
 - `SEEDS_VERSION`、`CHANGELOG.md`：种子仓库对外版本与变更记录；生成项目的 `seed_version` 与升级依据。
+- `UPSTREAM_SOURCES.md`、`UPSTREAM_SOURCES.zh.md`：种子方法依赖的外部标准与复核频率；`scripts/verify-seeds.sh` 校验行格式与时效。
 - `tests/`：实例化校验的 golden fixture；`.github/`：推送与合并请求的种子校验。
 - `packs/`：可选技术包，由 fork 后自行添加；核心仓库不内置任何技术包。
 - `scripts/`：仓库自检工具（格式、种子、实例化）；不进入种子产物。
@@ -24,7 +25,7 @@
 ## 语言布局
 
 - 目录按语言分层：`protocols/{en,zh}/`、`adapters/{en,zh}/`、`examples/{en,zh}/`、`packs/{en,zh}/`、`seeds/{en,zh}/`。
-- 根目录文档按语言后缀区分：`README.md` 与 `README.zh.md`，`CAPABILITIES`、`AGENTS`、`CHANGELOG`、`CONTRIBUTING`、`SECURITY` 同理。
+- 根目录文档按语言后缀区分：`README.md` 与 `README.zh.md`，`CAPABILITIES`、`AGENTS`、`CHANGELOG`、`CONTRIBUTING`、`SECURITY`、`UPSTREAM_SOURCES` 同理。
 - `seeds/en/` 是生成与校验的权威来源；`seeds/zh/` 是面向人的镜像。
 - 语言副本必须结构对齐：标题层级、表格形状、列表数量、文件名与各自语言树内的交叉引用保持一致。
 
@@ -129,4 +130,4 @@ init 的职责到“工程基座 + 用户确认”为止，不得在 init 内实
 - 任何源自具体项目的经验，必须先去掉项目细节才能进入 `seeds/`。
 - 外部规则库（如 Agent Rules）只作为人工补充来源，不做自动同步；导入内容须去项目细节后按种子格式重写。
 - 改动种子后必须同时通过 `scripts/verify-seeds.sh --strict` 与 `scripts/test-fixtures.sh`，并执行 `scripts/check-format.sh`。
-- 修改一侧语言树时，必须同步修改另一侧，保持 `seeds/zh/` 与 `seeds/zh/` 一致。
+- 修改一侧语言树时，必须同步修改另一侧，保持 `seeds/en/` 与 `seeds/zh/` 一致。

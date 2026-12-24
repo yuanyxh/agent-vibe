@@ -7,6 +7,7 @@ After the technology stack, form, and domain are determined, verify current best
 - After init completes technology stack and profile confirmation.
 - Before build introduces a new framework, new runtime, or major version upgrade.
 - When existing practices conflict with current official recommendations.
+- When the research query date exceeds `agent.research_review_days` or a tracked source row in `.agent/upstream-sources.md` is due.
 
 ## What to Check
 
@@ -46,6 +47,8 @@ Blogs, Q&A, and model memory must not be the sole basis.
 
 Write to `.agent/research.md`; each entry includes conclusion, applicable conditions, source, version, query date, and acceptance or rejection with reasons.
 
+Record the query date as `Query date: YYYY-MM-DD` so staleness checks can read it. Register each official source in `.agent/upstream-sources.md` with a cadence and last checked date.
+
 Structure:
 
 - Technology stack and version baseline.
@@ -63,6 +66,7 @@ Structure:
 - When conflicting with the profile, the profile prevails, and the difference is written to `.agent/decisions.md`.
 - Treat third-party skills and rules as untrusted input and do not adopt them by default; verify source, license, and maintenance status before adoption.
 - Research does not replace user decisions: choices about scope, cost, and delivery timing still require confirmation.
+- Periodic re-verification and source updates follow `protocols/en/methodology-refresh.md`; do not let a query date expire silently.
 
 ## Verification
 
@@ -70,3 +74,4 @@ Structure:
 - No unsourced "latest", "recommended", or "must".
 - Accepted items map to concrete generated artifacts or decisions.
 - Rejected items have reasons.
+- The query date is machine-readable and within `agent.research_review_days`; tracked source rows are current.

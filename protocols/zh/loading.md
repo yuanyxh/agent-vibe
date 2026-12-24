@@ -76,6 +76,8 @@ skills: [build, review]         # load_via=skill 时必填
 | `.agent/backlog.md` | L3 | 选择下一项任务或汇报待办时 |
 | `.agent/upgrades.md` | L3 | 依赖升级、安全公告或发布时 |
 | `.agent/decisions.md`、`lessons.md` | L3 | 需要历史依据或复盘时 |
+| `.agent/rule-constraints.md` | L3 | 新增或复核规则、约束或纯文本例外时 |
+| `.agent/upstream-sources.md` | L3 | 复核研究结论或新增来源登记时 |
 | `.agent/environment.md` | L3 | 安装、构建失败或换环境时 |
 | `.agent/agent-health.md` | L3 | 体检到期、agent 行为与资产冲突或计划变更资产时 |
 | `.agent/sandbox.md` | L3 | 集成或端到端验证前，或测试可能触碰共享/生产系统时 |

@@ -4,7 +4,7 @@ Check whether the instantiation result is usable after generation.
 
 ## Seed Repository Self-Check
 
-After modifying `seeds/en/`, `protocols/en/`, or `adapters/en/`, run `scripts/check-format.sh`, `scripts/verify-seeds.sh --strict`, and `scripts/test-fixtures.sh`. Fix failures first; `--strict` treats warnings as failures.
+After modifying `seeds/en/`, `protocols/en/`, or `adapters/en/`, run `scripts/check-format.sh`, `scripts/verify-seeds.sh --strict`, and `scripts/test-fixtures.sh`. Fix failures first; `--strict` treats warnings as failures and warns when `review_by` or a source row enters the 14-day window; `--check-links` checks URLs declared in `sources`.
 
 `scripts/verify-instantiation.sh <project path>` verifies one real generated base; `tests/fixtures/` are regression samples, and seed changes must not degrade the samples.
 
@@ -35,6 +35,8 @@ After modifying `seeds/en/`, `protocols/en/`, or `adapters/en/`, run `scripts/ch
 | Commit compliance | Committed records comply with commit conventions; if uncommitted, explain the reason and pending authorization actions |
 | External facts traceable | Version numbers, platform support scope, and tool usage have sources and query times |
 | Research traceable | `.agent/research.md` exists; each conclusion has a source, version, and query date; rejected items have reasons |
+| Research current | `.agent/research.md` query date is machine-readable and within `agent.research_review_days` (default 90 days) |
+| Upstream sources tracked | `.agent/upstream-sources.md` exists; each row has a cadence and a current `Last checked` date; due rows are not silently skipped |
 | Practices adopted | Conclusions affecting the base have entered generated artifacts or are recorded in the decision log |
 | Agent assets inventoried | The research brief includes inventory conclusions; accepted, adapted, and ignored items all have reasons; content of unknown origin is not copied |
 | Capability coverage | Each declared capability's generated items or reasons for not generating are recorded; nothing is silently skipped |
@@ -46,6 +48,8 @@ After modifying `seeds/en/`, `protocols/en/`, or `adapters/en/`, run `scripts/ch
 | Loading strategy consistent | `always` is inlined only into the contract; `on-demand` is mapped to path, skill, or explicit read per `load_via`; always-on is within budget |
 | On-demand triggerable | Each `on-demand` rule has `load_via` and the corresponding mechanism exists |
 | Rule loading layered | `path` has executable `paths` or `globs`; `skill` is referenced by a skill body; `read` is marked degraded in the contract |
+| Rule constraints registered | Every established rule appears in `.agent/rule-constraints.md` with a constraint that exists and runs in its declared quality gate, or a valid text-only exception with reason, owner, future `review_by`, and an open backlog item; no rule appears in both tables |
+| Constraint check automated | `scripts/verify-instantiation.sh` validates constraint existence, quality-gate wiring, exception expiry, backlog links, and table overlap; fixtures cover both failure modes |
 | No unscoped rules | Apart from core, there are no unscoped rule files loaded by the platform in every session |
 | Shared authority | Rules and skills have one canonical copy under `.agent/`; platform entries are thin pointers; multi-platform projects use the shared `AGENTS.md` baseline |
 | Always-on budget | Bootstrap contract ≤ 200 lines; core inline ≤ 60 lines |

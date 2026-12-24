@@ -12,9 +12,10 @@ This repository is a seed repository. It is not run directly as a business proje
 - `seeds/en/skills/`: situation actions such as `init`, `build`, `hunt`, `review`, `learn`, `steward`, and `sandbox`; steps, outputs, and prohibitions only, no platform-specific paths.
 - `seeds/en/domains/`: the domain definition schema (`_schema.md`) and high-frequency reference definitions. Domains are an open set; when no reference matches, generate one from context. `examples/en/domains/` is a writing reference only.
 - `seeds/en/knowledge/`: general architecture knowledge packs and an index. Only problems, patterns, tradeoffs, verification, and counterexamples. No concrete project implementation. Load by topic.
-- `protocols/en/`: growth, distillation, verification, evolution, upgrade, loading, research, environment discovery, memory, planning, maintenance, and protocol template documents. Changes to a protocol must be mirrored in `adapters/`.
+- `protocols/en/`: growth, distillation, verification, evolution, upgrade, loading, research, environment discovery, memory, planning, maintenance, methodology refresh, and protocol template documents. Changes to a protocol must be mirrored in `adapters/`.
 - `adapters/en/`: platform landing-point mappings for Claude Code, Cursor, Codex, and generic platforms. Only locations and format conversion, never business content; platform entries are thin pointers to the shared `.agent/` authority and must not duplicate rule or skill bodies.
 - `SEEDS_VERSION`, `CHANGELOG.md`: the public version of the seed repository and its change record; the basis for `seed_version` and upgrades in generated projects.
+- `UPSTREAM_SOURCES.md`, `UPSTREAM_SOURCES.zh.md`: external standards and review cadence for seed methodology; `scripts/verify-seeds.sh` checks row format and freshness.
 - `tests/`: golden fixtures for instantiation checks. `.github/`: seed checks for pushes and pull requests.
 - `packs/`: optional technology packs, added by forks. The core repository ships none.
 - `scripts/`: repository self-checks (format, seeds, instantiation). They do not enter seed outputs.
@@ -24,7 +25,7 @@ This repository is a seed repository. It is not run directly as a business proje
 ## Language layout
 
 - Directories use language subdirectories: `protocols/{en,zh}/`, `adapters/{en,zh}/`, `examples/{en,zh}/`, `packs/{en,zh}/`, `seeds/{en,zh}/`.
-- Root documents use a language suffix: `README.md` and `README.zh.md`, and the same pattern for `CAPABILITIES`, `AGENTS`, `CHANGELOG`, `CONTRIBUTING`, and `SECURITY`.
+- Root documents use a language suffix: `README.md` and `README.zh.md`, and the same pattern for `CAPABILITIES`, `AGENTS`, `CHANGELOG`, `CONTRIBUTING`, `SECURITY`, and `UPSTREAM_SOURCES`.
 - `seeds/en/` is authoritative for generation and validation. `seeds/zh/` is a human-readable mirror.
 - Language copies must stay structurally aligned: same headings, table shapes, list counts, file names, and cross-reference targets inside their own language tree.
 

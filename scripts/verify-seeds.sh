@@ -8,9 +8,13 @@ import glob
 import os
 import re
 import sys
+import urllib.error
+import urllib.request
 
 ROOT = sys.argv[1]
 STRICT = "--strict" in sys.argv[2:]
+CHECK_LINKS = "--check-links" in sys.argv[2:]
+REVIEW_WARN_DAYS = 14
 os.chdir(ROOT)
 
 REQUIRED = {
@@ -50,6 +54,14 @@ REQUIRED_ASSETS = (
     "seeds/zh/knowledge/code-health.md",
     "seeds/en/knowledge/agent-maintenance.md",
     "seeds/zh/knowledge/agent-maintenance.md",
+    "seeds/en/docs/rule-constraints.md",
+    "seeds/zh/docs/rule-constraints.md",
+    "seeds/en/docs/upstream-sources.md",
+    "seeds/zh/docs/upstream-sources.md",
+    "protocols/en/methodology-refresh.md",
+    "protocols/zh/methodology-refresh.md",
+    "UPSTREAM_SOURCES.md",
+    "UPSTREAM_SOURCES.zh.md",
 )
 ADAPTER_SECTIONS = {
     "claude-code.md": ("Hooks and Scheduling", "钩子与调度"),
@@ -104,6 +116,9 @@ def scan_files():
 def check_rule(path, keys, text):
     if not keys.get("verify", "").strip():
         fail(path, "verify is missing or empty")
+    for ref in re.findall(r"`(scripts/[^`\s]+)`", keys.get("verify", "")):
+        if not os.path.exists(ref):
+            fail(path, f"verify entry does not exist: {ref}")
     load = keys.get("load", "")
     if load not in ("always", "on-demand"):
         fail(path, f"invalid load: {load or 'missing'}")
@@ -115,8 +130,11 @@ def check_rule(path, keys, text):
             fail(path, f"{field} must use YYYY-MM-DD")
     review_by = keys.get("review_by", "")
     if re.fullmatch(r"\d{4}-\d{2}-\d{2}", review_by):
-        if datetime.date.fromisoformat(review_by) < datetime.date.today():
+        days_left = (datetime.date.fromisoformat(review_by) - datetime.date.today()).days
+        if days_left < 0:
             warn(path, f"review_by is past due: {review_by}")
+        elif days_left <= REVIEW_WARN_DAYS:
+            warn(path, f"review_by expires within {REVIEW_WARN_DAYS} days: {review_by}")
     if keys.get("status") not in ("active", "deprecated", "superseded"):
         fail(path, f"invalid status: {keys.get('status', 'missing')}")
     if load == "always" and keys.get("status") != "active":
@@ -168,6 +186,25 @@ def check_domain(path, text):
             fail(path, f"{field} must not be empty")
 
 
+def front_matter_nonempty(text, field):
+    parts = text.split("---", 2)
+    if len(parts) < 3:
+        return False
+    lines = parts[1].splitlines()
+    for i, line in enumerate(lines):
+        match = re.match(rf"^{field}:\s*(.*)$", line)
+        if not match:
+            continue
+        if match.group(1).strip():
+            return True
+        for nxt in lines[i + 1:]:
+            if not nxt.strip():
+                continue
+            return nxt.startswith((" ", "\t"))
+        return False
+    return False
+
+
 def check_kind(path, keys, text):
     kind = keys.get("kind", "")
     if kind in ("schema", "index"):
@@ -180,6 +217,9 @@ def check_kind(path, keys, text):
             fail(path, f"missing field {field}")
     if kind == "rule":
         check_rule(path, keys, text)
+    if kind == "knowledge" or (kind == "rule" and "sources" in keys):
+        if not front_matter_nonempty(text, "sources"):
+            fail(path, "sources is empty")
     if kind == "skill" and not keys.get("description"):
         fail(path, "skill is missing description")
     if kind == "domain":
@@ -284,6 +324,110 @@ for path in glob.glob("seeds/en/skills/*/SKILL.md"):
 for path in REQUIRED_ASSETS:
     if not os.path.isfile(path) or os.path.getsize(path) == 0:
         fail(path, "required maintenance or isolation asset is missing or empty")
+
+WATCHLIST_HEADERS = (
+    ["Source", "Scope", "Cadence", "Last checked"],
+    ["来源", "范围", "检查频率", "上次核对"],
+)
+
+
+def table_rows(text, headers):
+    lines = text.splitlines()
+    rows = []
+    i = 0
+    while i < len(lines):
+        line = lines[i].strip()
+        if line.startswith("|"):
+            cells = [cell.strip() for cell in line.strip("|").split("|")]
+            if cells in headers:
+                j = i + 2
+                while j < len(lines) and lines[j].strip().startswith("|"):
+                    row = [cell.strip() for cell in lines[j].strip().strip("|").split("|")]
+                    if len(row) == len(cells):
+                        rows.append(row)
+                    j += 1
+                i = j
+                continue
+        i += 1
+    return rows
+
+
+def check_watchlist(path):
+    if not os.path.isfile(path):
+        fail(path, "missing upstream source registry")
+        return
+    text = open(path, encoding="utf-8").read()
+    rows = table_rows(text, WATCHLIST_HEADERS)
+    today = datetime.date.today()
+    seen = 0
+    for row in rows:
+        if not row[0] or row[0].startswith("<"):
+            continue
+        seen += 1
+        if any(not cell or cell.startswith("<") or cell == "YYYY-MM-DD" for cell in row):
+            fail(path, f"upstream source row has an empty or placeholder field: {row[0]}")
+            continue
+        cadence = re.fullmatch(r"(\d+)d", row[2])
+        if not cadence or int(cadence.group(1)) <= 0:
+            fail(path, f"upstream source has invalid cadence: {row[2]}")
+            continue
+        checked = None
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", row[3]):
+            try:
+                checked = datetime.date.fromisoformat(row[3])
+            except ValueError:
+                checked = None
+        if not checked:
+            fail(path, f"upstream source has invalid Last checked date: {row[3]}")
+            continue
+        if checked > today:
+            fail(path, f"upstream source has a future Last checked date: {row[3]}")
+            continue
+        next_check = checked + datetime.timedelta(days=int(cadence.group(1)))
+        remaining = (next_check - today).days
+        if remaining < 0:
+            warn(path, f"upstream source check is stale: {row[0]} last checked {row[3]}")
+        elif remaining <= REVIEW_WARN_DAYS:
+            warn(path, f"upstream source check is due within {REVIEW_WARN_DAYS} days: {row[0]}")
+    if seen == 0:
+        fail(path, "upstream source registry has no tracked rows")
+
+
+def check_source_links(files):
+    if not CHECK_LINKS:
+        return
+    seen = set()
+    for path in files:
+        keys, _ = parse(path)
+        if not keys:
+            continue
+        for url in re.findall(r"https?://[^\s,;\]]+", keys.get("sources", "")):
+            url = url.rstrip(").'>")
+            if url in seen:
+                continue
+            seen.add(url)
+            request = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "agent-vibe-seed-check"})
+            try:
+                with urllib.request.urlopen(request, timeout=5) as response:
+                    if response.status >= 400:
+                        fail(path, f"source URL returned {response.status}: {url}")
+            except Exception as exc:
+                fail(path, f"source URL is unreachable: {url} ({exc})")
+
+
+check_watchlist("UPSTREAM_SOURCES.md")
+check_watchlist("UPSTREAM_SOURCES.zh.md")
+check_source_links(files)
+
+for path, sections in (
+    ("seeds/en/docs/rule-constraints.md", ("## Programmatic Constraints", "## Text-Only Exceptions")),
+    ("seeds/zh/docs/rule-constraints.md", ("## 程序化约束", "## 纯文本例外")),
+):
+    if os.path.isfile(path):
+        text = open(path, encoding="utf-8").read()
+        for section in sections:
+            if section not in text:
+                fail(path, f"rule-constraints template is missing {section}")
 
 for lang in ("en", "zh"):
     for adapter, labels in ADAPTER_SECTIONS.items():

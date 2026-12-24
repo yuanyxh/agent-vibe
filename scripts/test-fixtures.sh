@@ -43,8 +43,12 @@ TMP=""
 BROKEN_HEALTH=""
 BROKEN_LOOP=""
 BROKEN_SHARED=""
+BROKEN_CONSTRAINTS=""
+BROKEN_EXCEPTION=""
+BROKEN_RESEARCH=""
+BROKEN_UPSTREAM=""
 cleanup() {
-  for dir in "$TMP" "$BROKEN_HEALTH" "$BROKEN_LOOP" "$BROKEN_SHARED"; do
+  for dir in "$TMP" "$BROKEN_HEALTH" "$BROKEN_LOOP" "$BROKEN_SHARED" "$BROKEN_CONSTRAINTS" "$BROKEN_EXCEPTION" "$BROKEN_RESEARCH" "$BROKEN_UPSTREAM"; do
     if [ -n "$dir" ] && [ -d "$dir" ]; then
       mv "$dir" "${dir}.used" 2>/dev/null || true
     fi
@@ -135,6 +139,88 @@ if output="$("$VERIFY" "$BROKEN_SHARED" 2>&1)"; then
 fi
 if ! grep -q "skill entry does not point to" <<<"$output"; then
   echo "FAIL broken shared-authority pointer did not trigger the shared check"
+  exit 1
+fi
+
+BROKEN_CONSTRAINTS="$(mktemp -d)"
+cp -R "$ROOT/tests/fixtures/golden/." "$BROKEN_CONSTRAINTS/"
+python3 -I - "$BROKEN_CONSTRAINTS/.agent/rule-constraints.md" <<'PY'
+import sys
+path = sys.argv[1]
+text = """# Rule Constraints
+
+## Programmatic Constraints
+
+| Rule | Constraint | Quality gate | Verified on |
+| --- | --- | --- | --- |
+| ENG-01 | script:scripts/missing-check.sh | hook:.githooks/pre-commit | 2026-12-24 |
+"""
+with open(path, "w", encoding="utf-8") as handle:
+    handle.write(text)
+PY
+if output="$("$VERIFY" "$BROKEN_CONSTRAINTS" 2>&1)"; then
+  echo "FAIL missing constraint target was accepted"
+  exit 1
+fi
+if ! grep -q "does not exist" <<<"$output"; then
+  echo "FAIL missing constraint target did not trigger the constraint check"
+  exit 1
+fi
+
+BROKEN_EXCEPTION="$(mktemp -d)"
+cp -R "$ROOT/tests/fixtures/golden/." "$BROKEN_EXCEPTION/"
+python3 -I - "$BROKEN_EXCEPTION/.agent/rule-constraints.md" <<'PY'
+import sys
+path = sys.argv[1]
+with open(path, encoding="utf-8") as handle:
+    text = handle.read()
+with open(path, "w", encoding="utf-8") as handle:
+    handle.write(text.replace("| 2099-12-31 |", "| 2020-01-01 |"))
+PY
+if output="$("$VERIFY" "$BROKEN_EXCEPTION" 2>&1)"; then
+  echo "FAIL expired text-only exception was accepted"
+  exit 1
+fi
+if ! grep -q "past its Review by date" <<<"$output"; then
+  echo "FAIL expired text-only exception did not trigger the exception check"
+  exit 1
+fi
+
+BROKEN_RESEARCH="$(mktemp -d)"
+cp -R "$ROOT/tests/fixtures/golden/." "$BROKEN_RESEARCH/"
+python3 -I - "$BROKEN_RESEARCH/.agent/research.md" <<'PY'
+import sys
+path = sys.argv[1]
+with open(path, encoding="utf-8") as handle:
+    text = handle.read()
+with open(path, "w", encoding="utf-8") as handle:
+    handle.write(text.replace("查询日期：2026-12-24", "查询日期：1900-01-01"))
+PY
+if output="$("$VERIFY" "$BROKEN_RESEARCH" 2>&1)"; then
+  echo "FAIL stale research brief was accepted"
+  exit 1
+fi
+if ! grep -q "research brief is stale" <<<"$output"; then
+  echo "FAIL stale research brief did not trigger the research check"
+  exit 1
+fi
+
+BROKEN_UPSTREAM="$(mktemp -d)"
+cp -R "$ROOT/tests/fixtures/golden/." "$BROKEN_UPSTREAM/"
+python3 -I - "$BROKEN_UPSTREAM/.agent/upstream-sources.md" <<'PY'
+import sys
+path = sys.argv[1]
+with open(path, encoding="utf-8") as handle:
+    text = handle.read()
+with open(path, "w", encoding="utf-8") as handle:
+    handle.write(text.replace("2026-12-24", "1900-01-01"))
+PY
+if output="$("$VERIFY" "$BROKEN_UPSTREAM" 2>&1)"; then
+  echo "FAIL stale upstream source registry was accepted"
+  exit 1
+fi
+if ! grep -q "upstream source check is stale" <<<"$output"; then
+  echo "FAIL stale upstream source registry did not trigger the source check"
   exit 1
 fi
 

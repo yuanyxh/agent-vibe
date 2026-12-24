@@ -16,10 +16,12 @@ init 只负责把种子实例化为可开发的工程基座，不负责实现业
 | --- | --- |
 | `.agent/profile.yaml` | 必填字段完整，含 `seed_version` |
 | `.agent/status.md`、`decisions.md`、`lessons.md`、`backlog.md`、`upgrades.md` | 有初始内容 |
+| `.agent/rule-constraints.md` | 程序化约束与纯文本例外登记模板；表格可先使用占位行 |
 | `.agent/plans/_template.md` | 计划模板存在；任务计划按需从模板创建 |
 | `.agent/memory/README.md`、`INDEX.md` | 存在，索引可检索 |
 | `.agent/environment.md` | 有探测记录 |
 | `.agent/research.md` | 有版本基线、实践清单、agent 资产盘点、来源与采纳/拒绝理由 |
+| `.agent/upstream-sources.md` | 登记官方来源、检查频率与上次核对日期 |
 | `.agent/domains/<name>.md` | 每个 domain 一份 |
 | `.agent/knowledge/README.md` | 有主题与触发条件 |
 | 规则文件 | 权威正文在 `.agent/rules/`；`path` 范围入口为指向权威文件的薄平台入口；核心按 `protocols/zh/loading.md` 内联 |
@@ -33,9 +35,9 @@ init 只负责把种子实例化为可开发的工程基座，不负责实现业
 ## 顺序
 
 1. 创建目标目录。
-2. 写入状态、待办、依赖升级、画像（含 `seed_version`）与记忆索引骨架。
+2. 写入状态、待办、依赖升级、规则约束、上游来源、画像（含 `seed_version`）与记忆索引骨架。
 3. 执行环境探测。
-4. 按 `protocols/zh/research.md` 写入最佳实践与 agent 资产盘点结论。
+4. 按 `protocols/zh/research.md` 写入最佳实践与 agent 资产盘点结论，并把官方来源登记到 `.agent/upstream-sources.md`。
 5. 生成项目骨架与工程化配置。
 6. 生长能力与领域定义。
 7. 按 `protocols/zh/loading.md` 生成加载清单：每项内容的层、触发与机制。
@@ -49,12 +51,13 @@ init 只负责把种子实例化为可开发的工程基座，不负责实现业
 
 - 用目录清单确认每个产物存在且非空。
 - 运行 `scripts/verify-instantiation.sh <目标路径>`，错误项清零。
-- 检查研究：`.agent/research.md` 存在，外部事实有来源、版本与日期，采纳项有映射。
+- 检查研究：`.agent/research.md` 存在，外部事实有来源、版本与日期，采纳项有映射；查询日期在 `agent.research_review_days` 内；`.agent/upstream-sources.md` 各行未过期。
 - 运行工程化命令：格式化检查、静态检查、构建。
 - 检查技能头部只含平台识别字段，规则无种子元数据。
 - 检查共享权威：`.agent/skills` 权威技能存在；每个平台入口指向存在的权威文件；各平台目录无重复规则或技能正文。
 - 检查加载：常驻 ≤ 200 行，核心内联 ≤ 60 行，除核心外无无范围规则。
 - 检查每个 on-demand 项都有实际机制；无原生机制时标记降级。
+- 规则登记：`.agent/rule-constraints.md` 存在；每条已确立的初始规则映射到约束或有效的纯文本例外。
 - 检查启动读取集合只含契约与状态文件。
 - 任一失败先修复，不得进入结束确认。
 

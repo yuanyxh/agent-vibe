@@ -4,10 +4,10 @@ kind: knowledge
 summary: Observation techniques and judgement criteria for visual, terminal, and protocol interactions during development
 applies_when: { project.type: any }
 triggers: [developing an interaction, interaction defect, needing end-to-end evidence]
-sources: [official browser automation documentation, platform accessibility documentation, terminal multiplexer documentation, protocol capture tool documentation, field retrospective 2026-11-21]
-version: 1
-updated: 2026-11-23
-review_by: 2027-05-23
+sources: [official browser automation documentation, platform accessibility documentation, terminal multiplexer documentation, protocol capture tool documentation, field retrospective 2026-11-21, rule seeds OBS-05 and DBG-01 to DBG-05]
+version: 2
+updated: 2026-12-24
+review_by: 2027-03-24
 status: active
 load: on-demand
 ---
@@ -60,4 +60,4 @@ Interaction conclusions fail in three ways: they come from reading code, from a 
 
 ## Boundaries
 
-Defect types and platform tools are in `debugging-playbook.md`; evidence levels are in `TST-07`; verification for systems without unit tests is in `TST-08`.
+Defect types and platform tools are in `debugging-playbook.md`; evidence levels are in `TST-07`; verification for systems without unit tests is in `TST-08`; reproducible entry and replayable evidence are in `DBG-01` and `DBG-04`; structured signal fields are in `OBS-05`.

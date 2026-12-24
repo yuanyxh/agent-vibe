@@ -85,6 +85,7 @@ init 只维护一份画像。提问、生长、校验都以它为输入。
 | `agent.maintenance_stale_days` | 否 | 7 | 体检报告超过多少天视为过期 |
 | `agent.isolation_level` | 否 | auto | auto / container / process / virtual-machine / none |
 | `agent.isolation_egress` | 否 | deny | deny / allowlist / open |
+| `agent.research_review_days` | 否 | 90 | 研究结论多少天后必须重新查证 |
 
 ## 提问顺序
 
@@ -99,7 +100,7 @@ init 只维护一份画像。提问、生长、校验都以它为输入。
 7. **协作**：仅在 `team != solo` 时询问审查方式与变更日志要求。
 8. **环境**：编辑器与工具链偏好、目标平台与版本、硬约束；用户未提及的项不追问，登记为待生长。
 9. **治理与供应链**：公开性、许可证、安全报告方式；生产或公开项目询问依赖更新与扫描要求。
-10. **Agent**：平台列表、规则范围、维护节奏与模式、隔离级别与外联策略。询问平台列表；团队使用混合 Agent 工具或 `team != solo` 时，推荐加入 `generic`。
+10. **Agent**：平台列表、规则范围、维护节奏与模式、隔离级别与外联策略、研究复核周期。询问平台列表；团队使用混合 Agent 工具或 `team != solo` 时，推荐加入 `generic`。
 11. **种子版本**：不提问，生成时取种子仓库 `SEEDS_VERSION` 写入 `seed_version`。
 
 ## 推断规则

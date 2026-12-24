@@ -24,12 +24,13 @@ Safely deliver a verified version to the target environment with rollback always
 - The version number is determined per semantic versioning, and the changelog and release notes are generated.
 - The commit history is cleaned up, and the workspace has no uncommitted release content.
 - Rollback steps are documented, and a critical step has been rehearsed.
+- High-risk changes have a recorded security review conclusion.
 
 Stop and state the gap when any item is not satisfied.
 
 ## Reading rules
 
-Before executing, read `.agent/rules/deploy.md` and `vcs.md`; skip and state if a file does not exist.
+Before executing, read `.agent/rules/deploy.md`, `traceability.md`, `security-audit.md`, and `vcs.md`; skip and state if a file does not exist.
 
 ## Steps
 
