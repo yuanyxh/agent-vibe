@@ -50,7 +50,7 @@ applies_when: { project.type: any }
 requires: []
 grow: on-init | on-signal | on-demand
 emits: <逻辑产物，如 rule/always、rule/path、rule/skill、skill/init、contract、state/status>
-verify: 实例化后的检查项
+verify: 实例化后的检查项；规则为可执行入口或保持纯文本的理由
 ---
 ```
 
@@ -59,6 +59,8 @@ verify: 实例化后的检查项
 生命周期字段按 `protocols/zh/evolve.md` 维护；加载方式按 `protocols/zh/loading.md` 落地：`always` 内联进契约，`on-demand` 由 `load_via` 指定真实机制，`trigger` 只写进契约索引。
 
 规则种子必须显式声明加载路径，禁止只写 `on-demand` 而没有机制：`path` 用 `path_scope` 映射为文件范围，`skill` 用 `skills` 指向触发的技能，`read` 用于平台无原生机制时的显式降级。
+
+规则种子的 `verify` 写明可执行验证入口，或写明纯文本例外的理由、责任人与 `review_by`。
 
 领域定义（domain）描述某类项目的专业核心，格式见 `seeds/zh/domains/_schema.md`；可在种子库或项目 `.agent/domains/` 中生成，不直接产出固定文件：
 

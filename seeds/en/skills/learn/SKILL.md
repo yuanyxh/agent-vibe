@@ -17,7 +17,7 @@ verify: Every lesson has a factual source and scope of applicability
 
 Prevent the same kind of problem from recurring while avoiding elevating incidental experience into a general rule.
 
-Before executing, read `.agent/rules/documentation.md` and `.agent/rules/documentation-audience.md`; skip and state if the file does not exist.
+Before executing, read `.agent/rules/documentation.md`, `.agent/rules/documentation-audience.md`, and `.agent/rules/engineering.md`; skip and state if the file does not exist.
 
 ## Code health scan
 
@@ -39,18 +39,21 @@ Run this scan when the trigger is a defect, refactor, release, review, or an exp
 2. **Scan code health**: run the three dimensions above when the trigger requires it; record `file:line`, severity, and confidence.
 3. **Determine scope**: project-specific, technology-stack related, or cross-project general.
 4. **Write into the project**: write project-specific lessons into `.agent/lessons.md` in the format of scenario, fact, decision, and scope of applicability.
-5. **Propose promotion**: judge cross-project patterns per `protocols/en/distill.md`, form seed candidates, and submit them for user confirmation.
-6. **Deduplicate**: merge with existing lessons or rules that mean the same thing; do not record twice.
+5. **Bind enforcement**: when a lesson becomes a project rule or agreement, bind at least one programmatic constraint per ENG-09; when it can only remain textual, record the reason, owner, and `review_by` in the lesson and add a backlog item to convert it.
+6. **Propose promotion**: judge cross-project patterns per `protocols/en/distill.md`, form seed candidates, and submit them for user confirmation.
+7. **Deduplicate**: merge with existing lessons or rules that mean the same thing; do not record twice.
 
 ## Completion criteria
 
 - Every lesson traces back to one concrete event.
 - Every code health finding has evidence, severity, confidence, and a destination.
 - General candidates are not written into the seed repository without user confirmation.
+- Every new rule or agreement established from lessons has a programmatic constraint or a registered text-only exception.
 
 ## Prohibited
 
 - Recording guesses without evidence.
+- Recording a rule or agreement only as prose without a programmatic constraint or a registered exception.
 - Using an anti-pattern name as a substitute for evidence.
 - Auto-refactoring or deleting code; deletions move to trash or an archive.
 - Writing project names, paths, credentials, or business data into general seeds.

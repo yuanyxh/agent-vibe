@@ -2,6 +2,14 @@
 
 The seed repository is versioned by `SEEDS_VERSION` using semantic versioning. Generated projects record `seed_version` in `.agent/profile.yaml` and upgrade per `protocols/en/upgrade-seeds.md`.
 
+## 1.10.0 - 2026-12-23
+
+- Add `ENG-09`: rules and agreements established during project development must be paired with programmatic constraints (lint rules, type constraints, assertions, hooks, or CI commands) wired into the quality gate; text-only rules require a recorded reason, owner, `review_by`, and a backlog item.
+- Require `learn`, `build`, `review`, `steward`, and the distill protocol to bind new rules to programmatic constraints or register text-only exceptions.
+- Extend the evolve protocol to verify that a rule's programmatic constraint still exists and runs in the quality gate, and define `verify` as an executable entry or text-only rationale.
+- Tighten `verify-seeds` to reject rule seeds with an empty `verify` field.
+- Sync the seed version badges in both READMEs with `SEEDS_VERSION`.
+
 ## 1.9.0 - 2026-12-22
 
 - Strengthen `ENG-03` to mandatory strong type checking: enable strict checking where the language or ecosystem supports static types, include it in the quality gate, and prohibit non-strong type definitions unless necessary with a recorded reason.

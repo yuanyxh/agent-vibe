@@ -50,7 +50,7 @@ applies_when: { project.type: any }
 requires: []
 grow: on-init | on-signal | on-demand
 emits: <logical artifact, such as rule/always, rule/path, rule/skill, skill/init, contract, state/status>
-verify: checks after instantiation
+verify: checks after instantiation; for rules, an executable entry or the reason it stays text-only
 ---
 ```
 
@@ -59,6 +59,8 @@ These fields exist only in the seed layer; they are not configuration fields for
 Lifecycle fields are maintained per `protocols/en/evolve.md`; loading is implemented per `protocols/en/loading.md`: `always` is inlined into the contract, `on-demand` uses the mechanism named by `load_via`, and `trigger` only appears in the contract index.
 
 Rule seeds must declare their loading path explicitly. Never write `on-demand` without a mechanism: `path` maps through `path_scope` to a file scope, `skill` points through `skills` to the triggering skill, and `read` is the explicit degradation path for platforms without a native mechanism.
+
+Rule seeds use `verify` to name an executable verification entry, or to state the reason, owner, and `review_by` for a text-only exception.
 
 Domain definitions describe the professional core of a class of projects; the format is in `seeds/en/domains/_schema.md`. A domain can be generated in the seed repository or in a project's `.agent/domains/`; it never produces a fixed file directly:
 

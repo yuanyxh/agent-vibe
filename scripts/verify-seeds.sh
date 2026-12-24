@@ -102,6 +102,8 @@ def scan_files():
 
 
 def check_rule(path, keys, text):
+    if not keys.get("verify", "").strip():
+        fail(path, "verify is missing or empty")
     load = keys.get("load", "")
     if load not in ("always", "on-demand"):
         fail(path, f"invalid load: {load or 'missing'}")

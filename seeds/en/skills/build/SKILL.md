@@ -39,7 +39,7 @@ Before executing, read `.agent/rules/engineering.md`, `design.md`, `vcs.md`, `te
 7. **Engineering checks and plan reconciliation**: run the formatting, lint, and type-check commands declared by the profile; fix any failure before continuing. Update the current plan step with its status and evidence, and record any scope, order, or acceptance change per CTX-05.
 8. **Pre-commit checks**: confirm the diff contains only the changes intended for this task, with no generated artifacts, credentials, local configuration, or verification leftovers; generate the commit message per the commit convention.
 9. **Commit**: commits, pushes, and history rewrites are operations that require authorization. When the user has not explicitly authorized them, provide only commit suggestions and commands, do not execute.
-10. **Update state**: mark plan steps done with evidence, move unfinished items to `.agent/backlog.md`, then record the progress summary, next action, and blockers in `.agent/status.md`; write decisions to `.agent/decisions.md`. Do not copy step detail into status.
+10. **Update state**: mark plan steps done with evidence, move unfinished items to `.agent/backlog.md`, then record the progress summary, next action, and blockers in `.agent/status.md`; write decisions to `.agent/decisions.md`. When a decision establishes a new rule or agreement, bind a programmatic constraint per ENG-09 or register a text-only exception. Do not copy step detail into status.
 11. **Deliver**: provide a change summary (including reuse or new-creation conclusions), verification commands and results, commit status, the current task branch, and merge/cleanup suggestions; merging and branch deletion require authorization.
 
 ## Completion criteria
@@ -53,6 +53,7 @@ Before executing, read `.agent/rules/engineering.md`, `design.md`, `vcs.md`, `te
 - No undocumented dependency or configuration changes are introduced.
 - Existing implementations were searched before creating a shared unit, and the delivery summary explains the reuse or new-creation reasoning.
 - Interaction-bearing increments have loop evidence from this run, and reusable drive scripts are committed or referenced.
+- Rules or agreements established this round have a programmatic constraint or a registered text-only exception per ENG-09.
 
 ## Prohibited
 
@@ -63,3 +64,4 @@ Before executing, read `.agent/rules/engineering.md`, `design.md`, `vcs.md`, `te
 - Creating a unit that overlaps with existing implementations without searching first.
 - Performing irreversible operations without confirmation.
 - Judging an interaction from code reading or a passing build.
+- Establishing a rule or agreement in text only, without a programmatic constraint or a registered exception.

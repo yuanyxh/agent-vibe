@@ -1,9 +1,9 @@
 ---
 id: seed/rule/concern-engineering
 kind: rule
-version: 2
-updated: 2026-12-22
-review_by: 2027-03-22
+version: 3
+updated: 2026-12-23
+review_by: 2027-03-23
 status: active
 load: on-demand
 trigger: When configuring formatting, static analysis, type checking or local hooks
@@ -14,7 +14,7 @@ applies_when: { project.type: any }
 requires: [quality.format, quality.lint]
 grow: on-init
 emits: rule/skill
-verify: Each rule corresponds to an executable command or configuration file
+verify: Each rule has an executable command or configuration entry; established rules have a programmatic constraint or a registered text-only exception
 ---
 
 # Engineering Rules
@@ -82,3 +82,11 @@ verify: Each rule corresponds to an executable command or configuration file
 **Prohibited**: Relying on manual reading, experience, or memory to detect formatting, static, type, dependency, or regression issues; documenting a check without an executable entry point.
 
 **Verify**: Every check has an executable command or script with a deterministic exit code, and a failing check fails the quality gate.
+
+## ENG-09 Rules are executable constraints
+
+**Rule**: Rules and agreements established during project development must be enforceable: each one is paired with at least one programmatic constraint (lint rule, type constraint, test or architecture assertion, hook, or CI command) wired into the quality gate; when a rule can only remain textual, record its reason, owner, and `review_by`, and add a backlog item to convert it into a programmatic constraint.
+
+**Prohibited**: Recording rules only in prose, prompts, or documents; enforcing them through memory or manual review alone; leaving a text-only rule without a reason, owner, or review date.
+
+**Verify**: Every established rule maps to an executable constraint or a registered text-only exception; a failing constraint fails the quality gate; text-only exceptions have an owner and a `review_by` that has not expired.

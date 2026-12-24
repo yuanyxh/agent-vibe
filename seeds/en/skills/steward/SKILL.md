@@ -53,6 +53,7 @@ Read the contract and `.agent/agent-health.md`; if either is missing, state the 
 | MCP health | Servers declared, credentials referenced without values, unused servers |
 | Skill trigger risk | Description length, overlapping triggers, names absent from the index |
 | Stale environment | Environment record older than the last toolchain change |
+| Rule enforcement | Established rules map to executable constraints or registered text-only exceptions; exceptions are not expired |
 
 ## Severity
 

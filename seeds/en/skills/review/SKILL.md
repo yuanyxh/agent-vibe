@@ -19,12 +19,12 @@ Find real defects before merge or release instead of restating the diff.
 
 ## Reading rules
 
-Before executing, read `.agent/rules/collaboration.md`, `design.md`, `testing.md`, `generalization.md`, `protocolization.md`, and the path rules for the changed scope; skip and state if a file does not exist.
+Before executing, read `.agent/rules/collaboration.md`, `design.md`, `testing.md`, `generalization.md`, `protocolization.md`, `engineering.md`, and the path rules for the changed scope; skip and state if a file does not exist.
 
 ## Steps
 
 1. **Determine scope**: read the workspace status, commit history, and diff; distinguish committed changes, uncommitted changes, and the user's pre-existing changes.
-2. **Check by priority**: correctness, security and privacy, data consistency, error handling, reuse and abstraction (duplicate implementations, premature abstraction, circular dependencies), test coverage, interaction evidence for changed surfaces per TST-10, branch base and workspace hygiene, commit conventions and atomicity, formatting and lint results, rule violations.
+2. **Check by priority**: correctness, security and privacy, data consistency, error handling, reuse and abstraction (duplicate implementations, premature abstraction, circular dependencies), test coverage, interaction evidence for changed surfaces per TST-10, branch base and workspace hygiene, commit conventions and atomicity, formatting and lint results, rule violations, and rule enforcement (new rules carry programmatic constraints or registered text-only exceptions per ENG-09).
 3. **Verify assumptions**: report only what can be confirmed from code, tests, or commands; mark uncertain items as to be verified.
 4. **Output findings**: keep only items that clear the reporting floor; order by severity; each includes file and line number, problem, trigger condition, and recommended action.
 5. **Conclusion**: clearly state mergeable, needs changes, or blocked.
@@ -72,6 +72,7 @@ Do not report a problem when any of the following already blocks it:
 - The conclusion is consistent with the findings.
 - Responsibility overlap between new code and existing implementations has been checked, with evidence for the conclusion.
 - Interaction changes carry TST-10 evidence at the labeled level, or the pending verification is listed.
+- Rules or agreements established in the change have programmatic constraints or registered text-only exceptions per ENG-09.
 - No unauthorized modifications, commits, or releases were performed.
 
 ## Prohibited
