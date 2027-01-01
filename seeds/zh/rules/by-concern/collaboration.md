@@ -1,8 +1,8 @@
 ---
 id: seed/rule/concern-collaboration
 kind: rule
-version: 2
-updated: 2026-12-21
+version: 3
+updated: 2027-01-01
 review_by: 2027-06-21
 status: active
 load: on-demand
@@ -14,7 +14,7 @@ applies_when: { project.team: "small|large" }
 requires: [delivery.branch_strategy]
 grow: on-init
 emits: rule/skill
-verify: 每条规则可在协作流程中检查
+verify: 每条规则可在协作流程中检查；审查轮次声明干净输入与隔离
 ---
 
 # 协作规则
@@ -90,3 +90,11 @@ verify: 每条规则可在协作流程中检查
 **禁止**：手改生成的平台入口，或在多个平台维护同一规则、技能的分叉副本。
 
 **验证**：每个平台入口都指向 `.agent/` 下存在的权威文件；重新生成不产生无法解释的 diff。
+
+## COL-10 干净隔离审查
+
+**规则**：每轮审查从干净输入（仅变更本身、权威规则与可执行检查）开始，并在隔离上下文中运行；轮次间不传递特定背景、既往发现、结论或审查数据。全部轮次封存后再汇总结果。
+
+**禁止**：向审查者提供实现叙述、怀疑位置、预期答案、既往审查报告或记忆中的结论；把某一轮的发现、笔记或上下文作为另一轮的输入。
+
+**验证**：审查记录声明输入范围与轮次隔离；委派内容不含禁止项，且任一轮的提示词均不引用上一轮输出。

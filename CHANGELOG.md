@@ -2,6 +2,13 @@
 
 The seed repository is versioned by `SEEDS_VERSION` using semantic versioning. Generated projects record `seed_version` in `.agent/profile.yaml` and upgrade per `protocols/en/upgrade-seeds.md`.
 
+## 1.13.0 - 2027-01-01
+
+- Require a clean review perspective: reviewers use only the change, authoritative rules, and executable checks; no specific background, prior findings, implementation narrative, delegator hypotheses, or remembered conclusions may enter the review context.
+- Isolate review rounds: each round starts in a fresh context with no shared review data, findings, notes, or prior-round prompts; aggregate sealed outputs only after all rounds finish.
+- Add `COL-10` to the collaboration rule (version 3) and wire it into `review`; update the reporting floor's novelty condition and convergence criteria so no round depends on another round's data.
+- Sync the seed version badges in both READMEs with `SEEDS_VERSION`.
+
 ## 1.12.0 - 2026-12-24
 
 - Add `protocols/{en,zh}/methodology-refresh.md` to define periodic re-verification of external standards behind seed rules, capabilities, knowledge packs, and project research conclusions.

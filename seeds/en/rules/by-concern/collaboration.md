@@ -1,8 +1,8 @@
 ---
 id: seed/rule/concern-collaboration
 kind: rule
-version: 2
-updated: 2026-12-21
+version: 3
+updated: 2027-01-01
 review_by: 2027-06-21
 status: active
 load: on-demand
@@ -14,7 +14,7 @@ applies_when: { project.team: "small|large" }
 requires: [delivery.branch_strategy]
 grow: on-init
 emits: rule/skill
-verify: Each rule can be checked in the collaboration process
+verify: Each rule can be checked in the collaboration process; review rounds declare clean input and isolation
 ---
 
 # Collaboration Rules
@@ -90,3 +90,11 @@ verify: Each rule can be checked in the collaboration process
 **Prohibited**: Hand-editing generated platform entries or maintaining divergent copies of the same rule or skill across platforms.
 
 **Verify**: Every platform entry points to an existing canonical file under `.agent/`; regenerating produces no unexplained diff.
+
+## COL-10 Clean isolated review
+
+**Rule**: Review rounds start from clean input (the change, authoritative rules, and executable checks only) and run in isolated contexts; no specific background, prior findings, conclusions, or review data is passed between rounds. Aggregate sealed outputs only after all rounds finish.
+
+**Prohibited**: Supplying implementation narrative, suspected locations, expected answers, prior review reports, or remembered conclusions to a reviewer; reusing one round's findings, notes, or context as input to another round.
+
+**Verify**: Review records state the input scope and round isolation; delegation content contains no prohibited items and no round's prompt cites an earlier round's output.
